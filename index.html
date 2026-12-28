@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="P.V.H 庫存展示" />
+  <title>P.V.H 名匠工坊｜現車與零件庫存展示</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            workshop: {
+              bg: '#0f0f11',
+              surface: '#18181b',
+              card: '#1f1f23',
+              border: '#2e2e33',
+              orange: '#f97316',
+              orangeHover: '#ea580c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #0f0f11;
+      color: #f4f4f5;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-orange-500/30 selection:text-orange-200">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-[#0f0f11]/90 backdrop-blur-md border-b border-workshop-border">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <span class="font-black text-white text-sm tracking-tighter">PVH</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-white truncate leading-tight">P.V.H 名匠工坊</h1>
+          <p class="text-[11px] sm:text-xs text-zinc-400 truncate">現車與零件庫存展示</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-800/80 text-zinc-300 border border-workshop-border">
+          <span class="w-2 h-2 rounded-full bg-zinc-500"></span>
+          <span>載入中</span>
+        </span>
+        <button id="adminEntryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-workshop-surface hover:bg-workshop-card border border-workshop-border text-xs sm:text-sm font-semibold text-zinc-200 transition active:scale-95">
+          <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="adminEntryLabel">管理員</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 管理員模式工具列 -->
+    <div id="adminToolbar" class="hidden bg-orange-500/10 border-t border-orange-500/30">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-orange-300">
+          <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+          <span>後台管理模式</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="openAddBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/20 transition active:scale-95">
+            <span>＋ 新增項目</span>
+          </button>
+          <button id="openLineBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs sm:text-sm font-semibold transition active:scale-95">
+            <span>設定 LINE</span>
+          </button>
+          <button id="openPwdBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-orange-300 border border-orange-500/30 text-xs sm:text-sm font-semibold transition active:scale-95">
+            <span>修改密碼</span>
+          </button>
+          <button id="logoutBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-zinc-300 border border-workshop-border text-xs sm:text-sm font-medium transition active:scale-95">
+            <span>登出</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:py-6">
+
+    <!-- 聯絡資訊快捷列 -->
+    <section class="mb-5 p-3.5 sm:p-4 rounded-2xl bg-workshop-surface border border-workshop-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold text-orange-400 tracking-wide">實體店面・預約看車／詢問零件</p>
+        <p class="text-sm text-zinc-300 mt-0.5">雲林縣虎尾鎮｜歡迎直接來電或點擊導航</p>
+      </div>
+      <div class="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0">
+        <a id="bookViewingHeroBtn" href="https://line.me/R/" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition active:scale-95">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+          </svg>
+          <span>預約看車</span>
+        </a>
+        <a href="tel:0985712423" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/20 transition active:scale-95">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>0985-712-423</span>
+        </a>
+        <a href="https://maps.app.goo.gl/mysvaqz4UspsmuMM8?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-100 border border-workshop-border text-xs sm:text-sm font-semibold transition active:scale-95">
+          <svg class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>P.V.H名匠工坊 導航</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 雙主分頁切換 -->
+    <div class="grid grid-cols-2 p-1 rounded-2xl bg-workshop-surface border border-workshop-border mb-4 max-w-md">
+      <button id="tabBikes" type="button" class="tab-btn py-2.5 rounded-xl text-sm font-bold transition bg-orange-500 text-white shadow-sm">
+        現有成車 <span id="countBikes" class="ml-1 text-xs opacity-85">(0)</span>
+      </button>
+      <button id="tabParts" type="button" class="tab-btn py-2.5 rounded-xl text-sm font-bold transition text-zinc-400 hover:text-zinc-200">
+        機車零件／改裝品 <span id="countParts" class="ml-1 text-xs opacity-75">(0)</span>
+      </button>
+    </div>
+
+    <!-- 搜尋列與狀態篩選 -->
+    <div class="flex flex-col md:flex-row gap-3 mb-5">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜尋車款、品牌、零件名稱或規格..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-workshop-surface border border-workshop-border focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none text-sm text-white placeholder:text-zinc-500 transition" />
+      </div>
+      <div id="filterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+
+    <!-- 商品卡片網格 -->
+    <section id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
+
+    <!-- 空狀態提示 -->
+    <div id="emptyState" class="hidden py-16 text-center rounded-2xl bg-workshop-surface border border-dashed border-workshop-border">
+      <div class="w-12 h-12 rounded-2xl bg-zinc-800 text-zinc-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707-.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+        </svg>
+      </div>
+      <p class="text-sm font-bold text-zinc-200">目前沒有符合條件的項目</p>
+      <p class="text-xs text-zinc-500 mt-1">請嘗試清除搜尋關鍵字或切換其他篩選狀態</p>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="mt-10 border-t border-workshop-border bg-[#0b0b0d]">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-zinc-200">P.V.H 名匠工坊｜現車與零件庫存展示</p>
+        <p class="mt-0.5">地址：632雲林縣虎尾鎮三合里頂南418-1號・電話：0985-712-423</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:0985712423" class="hover:text-orange-400 transition">撥打電話</a>
+        <span>•</span>
+        <a href="https://maps.app.goo.gl/mysvaqz4UspsmuMM8?g_st=ic" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition">Google 地圖導航</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 1. 商品詳情彈窗 -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-workshop-surface border border-workshop-border rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col animate-fade-in">
+      <div class="relative aspect-[4/3] bg-zinc-900 shrink-0">
+        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+        <button id="closeDetailBtn" type="button" aria-label="關閉詳情" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <span id="detailBadge" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-lg"></span>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div>
+          <p id="detailCategoryLabel" class="text-[11px] font-semibold text-orange-400 tracking-wide mb-1"></p>
+          <h2 id="detailTitle" class="text-xl font-extrabold text-white leading-snug"></h2>
+          <p id="detailPrice" class="text-2xl font-black text-orange-400 mt-1.5"></p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-workshop-card border border-workshop-border">
+          <p id="detailSpecLabel" class="text-[11px] text-zinc-400 font-medium mb-1">規格資訊</p>
+          <p id="detailSpecs" class="text-sm font-semibold text-zinc-100"></p>
+        </div>
+
+        <div>
+          <p class="text-xs text-zinc-400 font-medium mb-1">商品說明與備註</p>
+          <p id="detailDesc" class="text-sm text-zinc-300 whitespace-pre-line leading-relaxed"></p>
+        </div>
+
+        <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a id="detailLineBtn" href="https://line.me/R/" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/20 transition active:scale-95">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+            </svg>
+            <span>預約看車（官方 LINE）</span>
+          </a>
+          <a href="tel:0985712423" class="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>撥打電話預約／詢問</span>
+          </a>
+          <a href="https://maps.app.goo.gl/mysvaqz4UspsmuMM8?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-100 border border-workshop-border text-sm font-semibold transition active:scale-95">
+            <span>Google 地圖導航</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 管理員登入彈窗 -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-workshop-surface border border-workshop-border rounded-2xl p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white">管理員登入</h3>
+        <button id="closeLoginBtn" type="button" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+      <p class="text-xs text-zinc-400 mb-4">登入後可新增、編輯、刪除成車與零件，並可修改管理密碼。</p>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">管理員密碼</label>
+          <input id="loginPwdInput" type="password" inputmode="text" placeholder="請輸入管理員密碼" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
+          <p id="loginErrMsg" class="hidden text-xs text-red-400 mt-1.5"></p>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">
+          登入後台
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 新增 / 編輯項目彈窗 -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-workshop-surface border border-workshop-border rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col animate-fade-in">
+      <div class="px-5 py-4 border-b border-workshop-border flex items-center justify-between shrink-0">
+        <h3 id="itemModalTitle" class="text-base sm:text-lg font-extrabold text-white">新增項目</h3>
+        <button id="closeItemBtn" type="button" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+
+      <form id="itemForm" class="p-5 overflow-y-auto space-y-4">
+        <input type="hidden" id="editItemId" value="" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">分類</label>
+            <select id="itemCategory" class="w-full px-3 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white">
+              <option value="bike">現有成車</option>
+              <option value="part">機車零件／改裝品</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">庫存狀態</label>
+            <select id="itemStatus" class="w-full px-3 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">名稱／標題</label>
+          <input id="itemName" type="text" required placeholder="例如：SYM DRG BT 158 / Brembo 基本對四" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">價格 (NT$)</label>
+            <input id="itemPrice" type="number" min="0" required placeholder="例如：88000" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label id="itemSpecsLabel" class="block text-xs font-semibold text-zinc-300 mb-1.5">年份／里程</label>
+            <input id="itemSpecs" type="text" placeholder="例如：2023 年 / 6,500 km" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">圖片（可上傳手機照片或貼上圖片網址）</label>
+          <div class="flex flex-col gap-2">
+            <label class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 border border-dashed border-zinc-600 text-xs sm:text-sm font-semibold text-orange-300 cursor-pointer transition">
+              <span>📷 上傳／拍攝照片（自動壓縮）</span>
+              <input id="itemImgFile" type="file" accept="image/*" class="hidden" />
+            </label>
+            <input id="itemImgUrl" type="text" placeholder="或直接貼上 https:// 圖片網址（選填）" class="w-full px-3.5 py-2 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-xs text-white" />
+            <div id="imgPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-workshop-border bg-zinc-900 aspect-[16/9]">
+              <img id="imgPreview" src="" alt="預覽圖" class="w-full h-full object-cover" />
+              <button id="clearImgBtn" type="button" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/70 text-[11px] text-white hover:bg-red-600 transition">移除圖片</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">詳細說明／備註</label>
+          <textarea id="itemDesc" rows="3" placeholder="填寫車況、改裝明細、保固資訊或適用車種..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white resize-none"></textarea>
+        </div>
+
+        <div class="pt-1 flex items-center gap-2.5">
+          <button id="cancelItemBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-200 text-sm font-semibold border border-workshop-border transition">取消</button>
+          <button id="saveItemBtn" type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">儲存項目</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. 修改密碼彈窗 -->
+  <div id="pwdModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-workshop-surface border border-workshop-border rounded-2xl p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white">修改管理員密碼</h3>
+        <button id="closePwdBtn" type="button" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+      <form id="pwdForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">新密碼（至少 4 碼）</label>
+          <input id="newPwdInput" type="password" inputmode="text" required placeholder="請輸入新密碼" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">再次確認新密碼</label>
+          <input id="confirmPwdInput" type="password" inputmode="text" required placeholder="請再次輸入新密碼" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
+          <p id="pwdErrMsg" class="hidden text-xs text-red-400 mt-1.5"></p>
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button id="cancelPwdBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-200 text-sm font-semibold border border-workshop-border transition">取消</button>
+          <button id="savePwdBtn" type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">更新密碼</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.5 官方 LINE 連結設定彈窗 -->
+  <div id="lineModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-workshop-surface border border-workshop-border rounded-2xl p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white">設定官方 LINE 連結</h3>
+        <button id="closeLineBtn" type="button" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+      <form id="lineForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">官方 LINE 網址或 ID 連結</label>
+          <input id="lineUrlInput" type="url" required placeholder="例如：https://line.me/R/ti/p/@yourid" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
+          <p id="lineErrMsg" class="hidden text-xs text-red-400 mt-1.5"></p>
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button id="cancelLineBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-200 text-sm font-semibold border border-workshop-border transition">取消</button>
+          <button id="saveLineBtn" type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/20 transition active:scale-95">儲存連結</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. 刪除確認彈窗 -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-xs bg-workshop-surface border border-workshop-border rounded-2xl p-5 text-center shadow-2xl animate-fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-red-500/15 text-red-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-white mb-1">確定刪除此項目？</h3>
+      <p id="deleteTargetName" class="text-xs text-zinc-400 mb-5 truncate"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="cancelDeleteBtn" type="button" class="py-2 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-200 text-sm font-semibold border border-workshop-border transition">取消</button>
+        <button id="confirmDeleteBtn" type="button" class="py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示訊息 Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-zinc-900 border border-workshop-border text-sm font-semibold text-white shadow-2xl whitespace-nowrap"></div>
+
+  <!-- 主程式邏輯（支援 Firebase 雲端同步與本機預覽雙模式） -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD60JSrHaer-Wkdn4GX9ZFZ",
+      authDomain: "pvh-inventory.firebaseapp.com",
+      projectId: "pvh-inventory",
+      storageBucket: "pvh-inventory.firebasestorage.app",
+      messagingSenderId: "1096898928400",
+      appId: "1:1096898928400:web:1bc8f8460",
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pvh-inventory';
+    const LOCAL_ITEMS_KEY = 'pvh_inventory_items_v1';
+    const LOCAL_PWD_KEY = 'pvh_inventory_admin_pwd_v1';
+    const LOCAL_LINE_KEY = 'pvh_inventory_line_url_v1';
+    const DEFAULT_LINE_URL = 'https://line.me/R/';
+
+    const FALLBACK_IMG = 'https://placehold.co/800x600/18181b/f97316?text=P.V.H+%E5%90%8D%E5%8C%A0%E5%B7%A5%E5%9D%8A';
+
+    const STATUS_OPTIONS = {
+      bike: ['現車在庫', '預約中', '已售出'],
+      part: ['現貨供應', '剩餘少量', '補貨中'],
+    };
+
+    const SEED_ITEMS = [
+      {
+        id: 'seed-bike-1',
+        category: 'bike',
+        name: 'SYM DRG BT 158 龍一代 ABS',
+        price: 79800,
+        status: '現車在庫',
+        specs: '2022 年 / 9,800 km',
+        image: 'https://placehold.co/800x600/1f1f23/f97316?text=SYM+DRG+158',
+        description: '原漆無倒無摔，剛完成大保養（傳動清潔、機油齒輪油更換）。\n虎尾現場可預約看車試坐。',
+        createdAt: 1730000001000,
+      },
+      {
+        id: 'seed-bike-2',
+        category: 'bike',
+        name: 'YAMAHA 六代勁戰 125 UBS',
+        price: 68000,
+        status: '預約中',
+        specs: '2021 年 / 14,200 km',
+        image: 'https://placehold.co/800x600/1f1f23/f97316?text=Cygnus+Gryphus+125',
+        description: '引擎安靜好發，前輪胎肉八成新，代步改裝皆宜。\n歡迎來電詢問最新保留狀況。',
+        createdAt: 1730000002000,
+      },
+      {
+        id: 'seed-part-1',
+        category: 'part',
+        name: 'Brembo 基本對四卡鉗（灰底紅字）',
+        price: 4800,
+        status: '現貨供應',
+        specs: '制動系統 / 正品公司貨',
+        image: 'https://placehold.co/800x600/1f1f23/f97316?text=Brembo+4-Piston',
+        description: '經典高 CP 值煞車升級首選，店內現貨可配合卡座與金屬油管現場安裝。',
+        createdAt: 1730000003000,
+      },
+      {
+        id: 'seed-part-2',
+        category: 'part',
+        name: 'GJMS GP5-RT 倒立式前叉避震',
+        price: 28500,
+        status: '剩餘少量',
+        specs: '懸吊系統 / 客製配色',
+        image: 'https://placehold.co/800x600/1f1f23/f97316?text=GJMS+GP5-RT',
+        description: '伸壓側可調阻尼設定，提升過彎支撐性與路感回饋，剩餘少量現貨供應。',
+        createdAt: 1730000004000,
+      },
+    ];
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useCloud = false;
+
+    let items = [];
+    let activeTab = 'bike';
+    let activeFilter = '全部';
+    let searchQuery = '';
+    let isAdmin = false;
+    let adminPassword = '1111';
+    let officialLineUrl = DEFAULT_LINE_URL;
+    let currentImageData = '';
+    let pendingDeleteId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatPrice(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 'NT$ 0';
+      return 'NT$ ' + n.toLocaleString('zh-TW');
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === '現車在庫' || status === '現貨供應') {
+        return 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      }
+      if (status === '預約中' || status === '剩餘少量') {
+        return 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      }
+      return 'bg-zinc-600/30 text-zinc-300 border border-zinc-500/40';
+    }
+
+    function setSyncStatus(mode) {
+      const badge = $('syncBadge');
+      if (mode === 'cloud') {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>雲端即時同步</span>';
+      } else {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>本機預覽模式</span>';
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl border text-sm font-semibold shadow-2xl whitespace-nowrap ${
+        isError
+          ? 'bg-red-950 border-red-500/50 text-red-200'
+          : 'bg-zinc-900 border-orange-500/40 text-white'
+      }`;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function saveLocalItems() {
+      try {
+        localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(items));
+      } catch (err) {
+        console.warn('localStorage 寫入失敗：', err);
+      }
+    }
+
+    function loadLocalState() {
+      const savedPwd = localStorage.getItem(LOCAL_PWD_KEY);
+      if (savedPwd) adminPassword = savedPwd;
+      const savedLine = localStorage.getItem(LOCAL_LINE_KEY);
+      if (savedLine) officialLineUrl = savedLine;
+
+      try {
+        const raw = localStorage.getItem(LOCAL_ITEMS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            items = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('localStorage 讀取失敗：', err);
+      }
+      items = [...SEED_ITEMS];
+      saveLocalItems();
+    }
+
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          return JSON.parse(__firebase_config);
+        } catch (err) {
+          console.warn('環境 Firebase 設定解析失敗：', err);
+        }
+      }
+      if (MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId) {
+        return MANUAL_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    async function initStorage() {
+      const firebaseConfig = resolveFirebaseConfig();
+      if (firebaseConfig) {
+        try {
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          currentUser = auth.currentUser;
+          useCloud = true;
+          setSyncStatus('cloud');
+
+          const catalogRef = collection(db, 'artifacts', appId, 'public', 'data', 'pvh_catalog');
+          onSnapshot(
+            catalogRef,
+            (snapshot) => {
+              const cloudItems = [];
+              snapshot.forEach((docSnap) => {
+                cloudItems.push({ id: docSnap.id, ...docSnap.data() });
+              });
+              cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              items = cloudItems.length > 0 ? cloudItems : [...SEED_ITEMS];
+              renderAll();
+            },
+            (err) => {
+              console.error('目錄監聽錯誤：', err);
+              loadLocalState();
+              renderAll();
+            }
+          );
+
+          const pwdDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'admin');
+          onSnapshot(
+            pwdDocRef,
+            (snap) => {
+              if (snap.exists() && snap.data().password) {
+                adminPassword = String(snap.data().password);
+              }
+            },
+            (err) => console.error('密碼設定監聽錯誤：', err)
+          );
+
+          const lineDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'line');
+          onSnapshot(
+            lineDocRef,
+            (snap) => {
+              if (snap.exists() && snap.data().url) {
+                officialLineUrl = String(snap.data().url);
+                applyLineLinks();
+              }
+            },
+            (err) => console.error('LINE 設定監聽錯誤：', err)
+          );
+          return;
+        } catch (err) {
+          console.warn('雲端初始化失敗，改用本機預覽模式：', err);
+        }
+      }
+
+      useCloud = false;
+      setSyncStatus('local');
+      loadLocalState();
+      applyLineLinks();
+      renderAll();
+    }
+
+    function applyLineLinks() {
+      const safeUrl = /^https?:\/\//i.test(officialLineUrl.trim()) ? officialLineUrl.trim() : DEFAULT_LINE_URL;
+      $('bookViewingHeroBtn').href = safeUrl;
+      $('detailLineBtn').href = safeUrl;
+    }
+
+    function renderFilterBar() {
+      const filters = ['全部', ...STATUS_OPTIONS[activeTab]];
+      const bar = $('filterBar');
+      bar.innerHTML = filters
+        .map((f) => {
+          const active = f === activeFilter;
+          return `<button type="button" data-filter="${escapeHtml(f)}" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition ${
+            active
+              ? 'bg-orange-500 text-white shadow-sm'
+              : 'bg-workshop-surface text-zinc-400 border border-workshop-border hover:text-zinc-200'
+          }">${escapeHtml(f)}</button>`;
+        })
+        .join('');
+
+      bar.querySelectorAll('button[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilterBar();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderCountsAndTabs() {
+      const bikeCount = items.filter((i) => i.category === 'bike').length;
+      const partCount = items.filter((i) => i.category === 'part').length;
+      $('countBikes').textContent = `(${bikeCount})`;
+      $('countParts').textContent = `(${partCount})`;
+
+      const tabBikes = $('tabBikes');
+      const tabParts = $('tabParts');
+      if (activeTab === 'bike') {
+        tabBikes.className = 'tab-btn py-2.5 rounded-xl text-sm font-bold transition bg-orange-500 text-white shadow-sm';
+        tabParts.className = 'tab-btn py-2.5 rounded-xl text-sm font-bold transition text-zinc-400 hover:text-zinc-200';
+      } else {
+        tabParts.className = 'tab-btn py-2.5 rounded-xl text-sm font-bold transition bg-orange-500 text-white shadow-sm';
+        tabBikes.className = 'tab-btn py-2.5 rounded-xl text-sm font-bold transition text-zinc-400 hover:text-zinc-200';
+      }
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        if (item.category !== activeTab) return false;
+        if (activeFilter !== '全部' && item.status !== activeFilter) return false;
+        if (q) {
+          const text = `${item.name || ''} ${item.specs || ''} ${item.description || ''}`.toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = $('catalogGrid');
+      const empty = $('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((item) => {
+          const safeImg = item.image ? escapeHtml(item.image) : FALLBACK_IMG;
+          const badgeClass = getStatusBadgeClass(item.status);
+          const adminBtns = isAdmin
+            ? `<div class="mt-3 pt-3 border-t border-workshop-border grid grid-cols-2 gap-2">
+                <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-orange-300 text-xs font-bold border border-workshop-border transition">編輯</button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="py-1.5 rounded-lg bg-red-500/15 hover:bg-red-600 text-red-300 hover:text-white text-xs font-bold border border-red-500/30 transition">刪除</button>
+              </div>`
+            : '';
+
+          return `
+            <article class="group rounded-2xl bg-workshop-surface border border-workshop-border hover:border-orange-500/50 overflow-hidden flex flex-col transition shadow-lg shadow-black/20">
+              <button type="button" data-action="detail" data-id="${escapeHtml(item.id)}" class="text-left w-full flex-1 flex flex-col focus:outline-none">
+                <div class="relative aspect-[4/3] w-full bg-zinc-900 overflow-hidden">
+                  <img src="${safeImg}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${badgeClass}">${escapeHtml(item.status)}</span>
+                </div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <h3 class="text-base font-extrabold text-white line-clamp-1 group-hover:text-orange-400 transition">${escapeHtml(item.name)}</h3>
+                    <p class="text-xs text-zinc-400 mt-1 line-clamp-1">${escapeHtml(item.specs || '現場確認規格')}</p>
+                  </div>
+                  <p class="text-lg font-black text-orange-400">${formatPrice(item.price)}</p>
+                </div>
+              </button>
+              ${adminBtns ? `<div class="px-4 pb-4 -mt-2">${adminBtns}</div>` : ''}
+            </article>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('button[data-action]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+          const target = items.find((x) => x.id === id);
+          if (!target) return;
+          if (action === 'detail') openDetailModal(target);
+          if (action === 'edit') openItemModal(target);
+          if (action === 'delete') openDeleteModal(target);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderCountsAndTabs();
+      renderFilterBar();
+      renderGrid();
+    }
+
+    function openDetailModal(item) {
+      $('detailImg').src = item.image || FALLBACK_IMG;
+      $('detailImg').onerror = () => { $('detailImg').src = FALLBACK_IMG; };
+      $('detailBadge').textContent = item.status || '';
+      $('detailBadge').className = `absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-lg backdrop-blur-md ${getStatusBadgeClass(item.status)}`;
+      $('detailCategoryLabel').textContent = item.category === 'bike' ? '現有成車' : '機車零件／改裝品';
+      $('detailTitle').textContent = item.name || '';
+      $('detailPrice').textContent = formatPrice(item.price);
+      $('detailSpecLabel').textContent = item.category === 'bike' ? '年份／里程' : '品牌／分類';
+      $('detailSpecs').textContent = item.specs || '歡迎來電詢問詳細規格';
+      $('detailDesc').textContent = item.description || '無額外備註，歡迎來電或至虎尾店面現場確認。';
+      $('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      $('detailModal').classList.add('hidden');
+    }
+
+    function openLoginModal() {
+      $('loginPwdInput').value = '';
+      $('loginErrMsg').classList.add('hidden');
+      $('loginModal').classList.remove('hidden');
+      setTimeout(() => $('loginPwdInput').focus(), 50);
+    }
+
+    function closeLoginModal() {
+      $('loginModal').classList.add('hidden');
+    }
+
+    function setAdminState(loggedIn) {
+      isAdmin = loggedIn;
+      $('adminToolbar').classList.toggle('hidden', !loggedIn);
+      $('adminEntryLabel').textContent = loggedIn ? '後台中' : '管理員';
+      renderGrid();
+    }
+
+    function syncCategoryStatusSelect(category, selectedStatus = '') {
+      const sel = $('itemStatus');
+      const opts = STATUS_OPTIONS[category] || STATUS_OPTIONS.bike;
+      sel.innerHTML = opts.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+      if (selectedStatus && opts.includes(selectedStatus)) {
+        sel.value = selectedStatus;
+      }
+      $('itemSpecsLabel').textContent = category === 'bike' ? '年份／里程' : '品牌／分類';
+      $('itemSpecs').placeholder = category === 'bike' ? '例如：2023 年 / 6,500 km' : '例如：制動系統 / 正品公司貨';
+    }
+
+    function updateImgPreview(src) {
+      const wrap = $('imgPreviewWrap');
+      const img = $('imgPreview');
+      if (src) {
+        img.src = src;
+        wrap.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function openItemModal(item = null) {
+      $('itemForm').reset();
+      $('itemImgFile').value = '';
+      if (item) {
+        $('itemModalTitle').textContent = '編輯項目';
+        $('editItemId').value = item.id;
+        $('itemCategory').value = item.category || 'bike';
+        syncCategoryStatusSelect(item.category || 'bike', item.status);
+        $('itemName').value = item.name || '';
+        $('itemPrice').value = item.price ?? '';
+        $('itemSpecs').value = item.specs || '';
+        $('itemDesc').value = item.description || '';
+        currentImageData = item.image || '';
+        $('itemImgUrl').value = currentImageData.startsWith('data:') ? '' : currentImageData;
+        updateImgPreview(currentImageData);
+      } else {
+        $('itemModalTitle').textContent = '新增項目';
+        $('editItemId').value = '';
+        $('itemCategory').value = activeTab;
+        syncCategoryStatusSelect(activeTab);
+        currentImageData = '';
+        $('itemImgUrl').value = '';
+        updateImgPreview('');
+      }
+      $('itemModal').classList.remove('hidden');
+    }
+
+    function closeItemModal() {
+      $('itemModal').classList.add('hidden');
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('圖片格式無法解析'));
+          img.onload = () => {
+            const maxDim = 960;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openDeleteModal(item) {
+      pendingDeleteId = item.id;
+      $('deleteTargetName').textContent = item.name || '';
+      $('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      $('deleteModal').classList.add('hidden');
+    }
+
+    function openPwdModal() {
+      $('pwdForm').reset();
+      $('pwdErrMsg').classList.add('hidden');
+      $('pwdModal').classList.remove('hidden');
+    }
+
+    function closePwdModal() {
+      $('pwdModal').classList.add('hidden');
+    }
+
+    function openLineModal() {
+      $('lineForm').reset();
+      $('lineUrlInput').value = officialLineUrl;
+      $('lineErrMsg').classList.add('hidden');
+      $('lineModal').classList.remove('hidden');
+    }
+
+    function closeLineModal() {
+      $('lineModal').classList.add('hidden');
+    }
+
+    function bindEvents() {
+      $('tabBikes').addEventListener('click', () => {
+        activeTab = 'bike';
+        activeFilter = '全部';
+        renderAll();
+      });
+
+      $('tabParts').addEventListener('click', () => {
+        activeTab = 'part';
+        activeFilter = '全部';
+        renderAll();
+      });
+
+      $('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGrid();
+      });
+
+      $('adminEntryBtn').addEventListener('click', () => {
+        if (isAdmin) {
+          $('adminToolbar').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          openLoginModal();
+        }
+      });
+
+      $('logoutBtn').addEventListener('click', () => {
+        setAdminState(false);
+        showToast('已登出管理後台');
+      });
+
+      $('openAddBtn').addEventListener('click', () => openItemModal(null));
+      $('openLineBtn').addEventListener('click', () => openLineModal());
+      $('openPwdBtn').addEventListener('click', () => openPwdModal());
+
+      [
+        ['detailModal', closeDetailModal],
+        ['loginModal', closeLoginModal],
+        ['itemModal', closeItemModal],
+        ['lineModal', closeLineModal],
+        ['pwdModal', closePwdModal],
+        ['deleteModal', closeDeleteModal],
+      ].forEach(([id, fn]) => {
+        $(id).addEventListener('click', (e) => {
+          if (e.target.id === id) fn();
+        });
+      });
+
+      $('closeDetailBtn').addEventListener('click', closeDetailModal);
+      $('closeLoginBtn').addEventListener('click', closeLoginModal);
+      $('closeItemBtn').addEventListener('click', closeItemModal);
+      $('cancelItemBtn').addEventListener('click', closeItemModal);
+      $('closeLineBtn').addEventListener('click', closeLineModal);
+      $('cancelLineBtn').addEventListener('click', closeLineModal);
+      $('closePwdBtn').addEventListener('click', closePwdModal);
+      $('cancelPwdBtn').addEventListener('click', closePwdModal);
+      $('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+
+      $('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputPwd = $('loginPwdInput').value.trim();
+        if (inputPwd === adminPassword) {
+          closeLoginModal();
+          setAdminState(true);
+          showToast('歡迎回來，已進入管理後台');
+        } else {
+          $('loginErrMsg').textContent = '密碼錯誤，請重新輸入';
+          $('loginErrMsg').classList.remove('hidden');
+        }
+      });
+
+      $('itemCategory').addEventListener('change', (e) => {
+        syncCategoryStatusSelect(e.target.value);
+      });
+
+      $('itemImgFile').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          currentImageData = await compressImageFile(file);
+          $('itemImgUrl').value = '';
+          updateImgPreview(currentImageData);
+          showToast('照片已壓縮並載入');
+        } catch (err) {
+          showToast(err.message || '圖片處理失敗', true);
+        }
+      });
+
+      $('itemImgUrl').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          currentImageData = val;
+          updateImgPreview(val);
+        } else if (!currentImageData.startsWith('data:')) {
+          currentImageData = '';
+          updateImgPreview('');
+        }
+      });
+
+      $('clearImgBtn').addEventListener('click', () => {
+        currentImageData = '';
+        $('itemImgFile').value = '';
+        $('itemImgUrl').value = '';
+        updateImgPreview('');
+      });
+
+      $('itemForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const saveBtn = $('saveItemBtn');
+        const editId = $('editItemId').value;
+        const payload = {
+          id: editId || `item-${Date.now()}`,
+          category: $('itemCategory').value,
+          status: $('itemStatus').value,
+          name: $('itemName').value.trim(),
+          price: Number($('itemPrice').value) || 0,
+          specs: $('itemSpecs').value.trim(),
+          description: $('itemDesc').value.trim(),
+          image: currentImageData || '',
+          createdAt: editId
+            ? items.find((i) => i.id === editId)?.createdAt || Date.now()
+            : Date.now(),
+        };
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = '儲存中...';
+
+        try {
+          if (useCloud && currentUser) {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_catalog', payload.id), payload);
+          } else {
+            const idx = items.findIndex((i) => i.id === payload.id);
+            if (idx >= 0) items[idx] = payload;
+            else items.unshift(payload);
+            saveLocalItems();
+          }
+          activeTab = payload.category;
+          activeFilter = '全部';
+          closeItemModal();
+          renderAll();
+          showToast(editId ? '已更新項目資料' : '已新增項目');
+        } catch (err) {
+          console.error('儲存項目失敗：', err);
+          showToast('儲存失敗，請稍後再試', true);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = '儲存項目';
+        }
+      });
+
+      $('confirmDeleteBtn').addEventListener('click', async () => {
+        if (!pendingDeleteId) return;
+        const targetId = pendingDeleteId;
+        try {
+          if (useCloud && currentUser) {
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_catalog', targetId));
+          } else {
+            items = items.filter((i) => i.id !== targetId);
+            saveLocalItems();
+          }
+          closeDeleteModal();
+          renderAll();
+          showToast('已刪除項目');
+        } catch (err) {
+          console.error('刪除失敗：', err);
+          showToast('刪除失敗，請稍後再試', true);
+        }
+      });
+
+      $('pwdForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newPwd = $('newPwdInput').value.trim();
+        const confirmPwd = $('confirmPwdInput').value.trim();
+        const err = $('pwdErrMsg');
+        const btn = $('savePwdBtn');
+
+        if (newPwd.length < 4) {
+          err.textContent = '密碼長度至少需要 4 個字元';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (newPwd !== confirmPwd) {
+          err.textContent = '兩次輸入的密碼不一致';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        err.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = '更新中...';
+
+        try {
+          if (useCloud && currentUser) {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'admin'), {
+              password: newPwd,
+              updatedAt: Date.now(),
+            });
+          } else {
+            localStorage.setItem(LOCAL_PWD_KEY, newPwd);
+          }
+          adminPassword = newPwd;
+          closePwdModal();
+          showToast('管理員密碼已更新');
+        } catch (error) {
+          console.error('更新密碼失敗：', error);
+          err.textContent = '更新失敗，請稍後再試';
+          err.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '更新密碼';
+        }
+      });
+
+      $('lineForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rawUrl = $('lineUrlInput').value.trim();
+        const err = $('lineErrMsg');
+        const btn = $('saveLineBtn');
+
+        if (!/^https?:\/\//i.test(rawUrl)) {
+          err.textContent = '請輸入以 https:// 開頭的有效 LINE 網址';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        err.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = '儲存中...';
+
+        try {
+          if (useCloud && currentUser) {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'line'), {
+              url: rawUrl,
+              updatedAt: Date.now(),
+            });
+          } else {
+            localStorage.setItem(LOCAL_LINE_KEY, rawUrl);
+          }
+          officialLineUrl = rawUrl;
+          applyLineLinks();
+          closeLineModal();
+          showToast('官方 LINE 連結已更新');
+        } catch (error) {
+          console.error('更新 LINE 連結失敗：', error);
+          err.textContent = '更新失敗，請稍後再試';
+          err.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '儲存連結';
+        }
+      });
+    }
+
+    bindEvents();
+    initStorage();
+  </script>
+</body>
+</html>
