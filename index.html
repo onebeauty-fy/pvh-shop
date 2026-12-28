@@ -305,17 +305,31 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">圖片（可上傳手機照片或貼上圖片網址）</label>
-          <div class="flex flex-col gap-2">
-            <label class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 border border-dashed border-zinc-600 text-xs sm:text-sm font-semibold text-orange-300 cursor-pointer transition">
-              <span>📷 上傳／拍攝照片（自動壓縮）</span>
+        <div class="space-y-2.5">
+          <label class="block text-xs font-semibold text-zinc-300">照片上傳或網址</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#0f0f11] hover:bg-zinc-800 border border-dashed border-workshop-border text-xs font-semibold text-zinc-200 cursor-pointer transition">
+              <span>選擇手機／電腦照片</span>
               <input id="itemImgFile" type="file" accept="image/*" class="hidden" />
             </label>
-            <input id="itemImgUrl" type="text" placeholder="或直接貼上 https:// 圖片網址（選填）" class="w-full px-3.5 py-2 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-xs text-white" />
-            <div id="imgPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-workshop-border bg-zinc-900 aspect-[16/9]">
-              <img id="imgPreview" src="" alt="預覽圖" class="w-full h-full object-cover" />
-              <button id="clearImgBtn" type="button" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/70 text-[11px] text-white hover:bg-red-600 transition">移除圖片</button>
+            <input id="itemImgUrl" type="url" placeholder="或貼上圖片網址 (https://...)" class="w-full px-3 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-xs text-white placeholder:text-zinc-500" />
+          </div>
+
+          <div id="imgPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-workshop-border bg-zinc-900 aspect-[4/3] select-none touch-none">
+            <img id="imgPreview" src="" alt="預覽圖" draggable="false" class="w-full h-full object-cover origin-center cursor-grab active:cursor-grabbing" />
+            <div class="pointer-events-none absolute inset-0 border-2 border-orange-400/60"></div>
+            <button id="clearImgBtn" type="button" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/75 text-[11px] text-white hover:bg-red-600 transition">移除圖片</button>
+          </div>
+
+          <div id="cropControls" class="hidden p-3 rounded-xl bg-[#0f0f11] border border-workshop-border space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-zinc-300">
+              <span>拖曳照片調整顯示範圍，或用滑桿縮放（4:3）</span>
+              <button id="resetCropBtn" type="button" class="text-orange-400 hover:text-orange-300 font-semibold">重設</button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-[11px] text-zinc-400 shrink-0">縮放</span>
+              <input id="cropZoomRange" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-orange-500" />
+              <span id="cropZoomLabel" class="text-[11px] text-zinc-300 w-10 text-right">1.0x</span>
             </div>
           </div>
         </div>
@@ -487,6 +501,7 @@
     let adminPassword = '1111';
     let officialLineUrl = DEFAULT_LINE_URL;
     let currentImageData = '';
+    let cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
     let pendingDeleteId = null;
 
     const $ = (id) => document.getElementById(id);
@@ -498,6 +513,88 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function updateImgPreview(src, isUrl = false) {
+      const wrap = $('imgPreviewWrap');
+      const img = $('imgPreview');
+      const controls = $('cropControls');
+      if (src) {
+        img.src = src;
+        wrap.classList.remove('hidden');
+        cropState.isUrl = isUrl && !src.startsWith('data:');
+        controls.classList.toggle('hidden', cropState.isUrl);
+        applyCropTransform();
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        controls.classList.add('hidden');
+      }
+    }
+
+    function applyCropTransform() {
+      const img = $('imgPreview');
+      img.style.transform = `translate(${cropState.offsetX}px, ${cropState.offsetY}px) scale(${cropState.scale})`;
+      $('cropZoomRange').value = String(cropState.scale);
+      $('cropZoomLabel').textContent = `${cropState.scale.toFixed(1)}x`;
+    }
+
+    function resetCropState() {
+      cropState = { ...cropState, scale: 1, offsetX: 0, offsetY: 0 };
+      applyCropTransform();
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('圖片格式無法解析'));
+        img.onload = () => resolve(img);
+        img.src = src;
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function renderCroppedImage(src, state, previewEl) {
+      const img = await loadImageElement(src);
+      const outW = 960;
+      const outH = 720;
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+
+      const imgRatio = img.width / img.height;
+      const boxRatio = outW / outH;
+      let baseW = outW;
+      let baseH = outH;
+      if (imgRatio > boxRatio) {
+        baseH = outH;
+        baseW = outH * imgRatio;
+      } else {
+        baseW = outW;
+        baseH = outW / imgRatio;
+      }
+
+      const previewW = Math.max(previewEl?.clientWidth || 320, 1);
+      const ratioScale = outW / previewW;
+      const drawW = baseW * state.scale;
+      const drawH = baseH * state.scale;
+      const drawX = (outW - drawW) / 2 + state.offsetX * ratioScale;
+      const drawY = (outH - drawH) / 2 + state.offsetY * ratioScale;
+
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(0, 0, outW, outH);
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+      return canvas.toDataURL('image/jpeg', 0.76);
     }
 
     function formatPrice(val) {
@@ -529,7 +626,7 @@
     function showToast(msg, isError = false) {
       const el = $('toast');
       el.textContent = msg;
-      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl border text-sm font-semibold shadow-2xl whitespace-nowrap ${
+      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl border text-sm font-semibold text-white shadow-2xl whitespace-nowrap ${
         isError
           ? 'bg-red-950 border-red-500/50 text-red-200'
           : 'bg-zinc-900 border-orange-500/40 text-white'
@@ -821,18 +918,6 @@
       $('itemSpecs').placeholder = category === 'bike' ? '例如：2023 年 / 6,500 km' : '例如：制動系統 / 正品公司貨';
     }
 
-    function updateImgPreview(src) {
-      const wrap = $('imgPreviewWrap');
-      const img = $('imgPreview');
-      if (src) {
-        img.src = src;
-        wrap.classList.remove('hidden');
-      } else {
-        img.src = '';
-        wrap.classList.add('hidden');
-      }
-    }
-
     function openItemModal(item = null) {
       $('itemForm').reset();
       $('itemImgFile').value = '';
@@ -846,8 +931,10 @@
         $('itemSpecs').value = item.specs || '';
         $('itemDesc').value = item.description || '';
         currentImageData = item.image || '';
-        $('itemImgUrl').value = currentImageData.startsWith('data:') ? '' : currentImageData;
-        updateImgPreview(currentImageData);
+        const isData = currentImageData.startsWith('data:');
+        $('itemImgUrl').value = isData ? '' : currentImageData;
+        cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: !isData };
+        updateImgPreview(currentImageData, !isData);
       } else {
         $('itemModalTitle').textContent = '新增項目';
         $('editItemId').value = '';
@@ -855,6 +942,7 @@
         syncCategoryStatusSelect(activeTab);
         currentImageData = '';
         $('itemImgUrl').value = '';
+        cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
         updateImgPreview('');
       }
       $('itemModal').classList.remove('hidden');
@@ -862,38 +950,6 @@
 
     function closeItemModal() {
       $('itemModal').classList.add('hidden');
-    }
-
-    function compressImageFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('讀取圖片失敗'));
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('圖片格式無法解析'));
-          img.onload = () => {
-            const maxDim = 960;
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width > height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.72));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
     }
 
     function openDeleteModal(item) {
@@ -1007,23 +1063,51 @@
         const file = e.target.files?.[0];
         if (!file) return;
         try {
-          currentImageData = await compressImageFile(file);
+          currentImageData = await readFileAsDataUrl(file);
           $('itemImgUrl').value = '';
-          updateImgPreview(currentImageData);
-          showToast('照片已壓縮並載入');
+          cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
+          updateImgPreview(currentImageData, false);
+          showToast('照片已載入，可拖曳或縮放調整範圍');
         } catch (err) {
           showToast(err.message || '圖片處理失敗', true);
         }
       });
 
+      $('cropZoomRange').addEventListener('input', (e) => {
+        cropState.scale = Number(e.target.value) || 1;
+        applyCropTransform();
+      });
+
+      $('resetCropBtn').addEventListener('click', resetCropState);
+
+      let dragStart = null;
+      $('imgPreviewWrap').addEventListener('pointerdown', (e) => {
+        if (!currentImageData || cropState.isUrl || e.target.id === 'clearImgBtn') return;
+        dragStart = { x: e.clientX - cropState.offsetX, y: e.clientY - cropState.offsetY };
+        $('imgPreviewWrap').setPointerCapture(e.pointerId);
+      });
+
+      $('imgPreviewWrap').addEventListener('pointermove', (e) => {
+        if (!dragStart) return;
+        const maxOffset = 140 * cropState.scale;
+        cropState.offsetX = Math.max(-maxOffset, Math.min(maxOffset, e.clientX - dragStart.x));
+        cropState.offsetY = Math.max(-maxOffset, Math.min(maxOffset, e.clientY - dragStart.y));
+        applyCropTransform();
+      });
+
+      const endDrag = () => { dragStart = null; };
+      $('imgPreviewWrap').addEventListener('pointerup', endDrag);
+      $('imgPreviewWrap').addEventListener('pointercancel', endDrag);
+
       $('itemImgUrl').addEventListener('input', (e) => {
         const val = e.target.value.trim();
         if (val) {
           currentImageData = val;
-          updateImgPreview(val);
+          cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: true };
+          updateImgPreview(val, true);
         } else if (!currentImageData.startsWith('data:')) {
           currentImageData = '';
-          updateImgPreview('');
+          updateImgPreview('', false);
         }
       });
 
@@ -1031,13 +1115,26 @@
         currentImageData = '';
         $('itemImgFile').value = '';
         $('itemImgUrl').value = '';
-        updateImgPreview('');
+        cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
+        updateImgPreview('', false);
       });
 
       $('itemForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const saveBtn = $('saveItemBtn');
         const editId = $('editItemId').value;
+        saveBtn.disabled = true;
+        saveBtn.textContent = '儲存中...';
+
+        let finalImage = currentImageData || '';
+        if (finalImage && finalImage.startsWith('data:')) {
+          try {
+            finalImage = await renderCroppedImage(finalImage, cropState, $('imgPreviewWrap'));
+          } catch (err) {
+            console.warn('裁切失敗，改用原圖：', err);
+          }
+        }
+
         const payload = {
           id: editId || `item-${Date.now()}`,
           category: $('itemCategory').value,
@@ -1046,14 +1143,11 @@
           price: Number($('itemPrice').value) || 0,
           specs: $('itemSpecs').value.trim(),
           description: $('itemDesc').value.trim(),
-          image: currentImageData || '',
+          image: finalImage,
           createdAt: editId
             ? items.find((i) => i.id === editId)?.createdAt || Date.now()
             : Date.now(),
         };
-
-        saveBtn.disabled = true;
-        saveBtn.textContent = '儲存中...';
 
         try {
           if (useCloud && currentUser) {
