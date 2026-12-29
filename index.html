@@ -40,25 +40,17 @@
       font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
-    }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-500/30 selection:text-orange-200">
 
-  <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 bg-[#0f0f11]/90 backdrop-blur-md border-b border-workshop-border">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
@@ -85,7 +77,6 @@
       </div>
     </div>
 
-    <!-- 管理員模式工具列 -->
     <div id="adminToolbar" class="hidden bg-orange-500/10 border-t border-orange-500/30">
       <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-orange-300">
@@ -93,27 +84,16 @@
           <span>後台管理模式</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="openAddBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/20 transition active:scale-95">
-            <span>＋ 新增項目</span>
-          </button>
-          <button id="openLineBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs sm:text-sm font-semibold transition active:scale-95">
-            <span>設定 LINE</span>
-          </button>
-          <button id="openPwdBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-orange-300 border border-orange-500/30 text-xs sm:text-sm font-semibold transition active:scale-95">
-            <span>修改密碼</span>
-          </button>
-          <button id="logoutBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-zinc-300 border border-workshop-border text-xs sm:text-sm font-medium transition active:scale-95">
-            <span>登出</span>
-          </button>
+          <button id="openAddBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/20 transition active:scale-95">＋ 新增項目</button>
+          <button id="openLineBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs sm:text-sm font-semibold transition active:scale-95">設定 LINE</button>
+          <button id="openPwdBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-orange-300 border border-orange-500/30 text-xs sm:text-sm font-semibold transition active:scale-95">修改密碼</button>
+          <button id="logoutBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-zinc-300 border border-workshop-border text-xs sm:text-sm font-medium transition active:scale-95">登出</button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- 主要內容區 -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:py-6">
-
-    <!-- 聯絡資訊快捷列 -->
     <section class="mb-5 p-3.5 sm:p-4 rounded-2xl bg-workshop-surface border border-workshop-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <p class="text-xs font-semibold text-orange-400 tracking-wide">實體店面・預約看車／詢問零件</p>
@@ -121,19 +101,19 @@
       </div>
       <div class="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0">
         <a id="bookViewingHeroBtn" href="https://line.me/R/" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition active:scale-95">
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
           </svg>
           <span>預約看車</span>
         </a>
         <a href="tel:0985712423" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/20 transition active:scale-95">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
           <span>0985-712-423</span>
         </a>
         <a href="https://maps.app.goo.gl/mysvaqz4UspsmuMM8?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-100 border border-workshop-border text-xs sm:text-sm font-semibold transition active:scale-95">
-          <svg class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-orange-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
@@ -142,43 +122,29 @@
       </div>
     </section>
 
-    <!-- 雙主分頁切換 -->
     <div class="grid grid-cols-2 p-1 rounded-2xl bg-workshop-surface border border-workshop-border mb-4 max-w-md">
-      <button id="tabBikes" type="button" class="tab-btn py-2.5 rounded-xl text-sm font-bold transition bg-orange-500 text-white shadow-sm">
-        現有成車 <span id="countBikes" class="ml-1 text-xs opacity-85">(0)</span>
-      </button>
-      <button id="tabParts" type="button" class="tab-btn py-2.5 rounded-xl text-sm font-bold transition text-zinc-400 hover:text-zinc-200">
-        機車零件／改裝品 <span id="countParts" class="ml-1 text-xs opacity-75">(0)</span>
-      </button>
+      <button id="tabBikes" type="button" class="tab-btn py-2.5 rounded-xl text-sm font-bold transition bg-orange-500 text-white shadow-sm">現有成車 <span id="countBikes" class="ml-1 text-xs opacity-85">(0)</span></button>
+      <button id="tabParts" type="button" class="tab-btn py-2.5 rounded-xl text-sm font-bold transition text-zinc-400 hover:text-zinc-200">機車零件／改裝品 <span id="countParts" class="ml-1 text-xs opacity-75">(0)</span></button>
     </div>
 
-    <!-- 搜尋列與狀態篩選 -->
     <div class="flex flex-col md:flex-row gap-3 mb-5">
       <div class="relative flex-1">
-        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
         </svg>
         <input id="searchInput" type="search" placeholder="搜尋車款、品牌、零件名稱或規格..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-workshop-surface border border-workshop-border focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none text-sm text-white placeholder:text-zinc-500 transition" />
       </div>
       <div id="filterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
     </div>
 
-    <!-- 商品卡片網格 -->
     <section id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
 
-    <!-- 空狀態提示 -->
     <div id="emptyState" class="hidden py-16 text-center rounded-2xl bg-workshop-surface border border-dashed border-workshop-border">
-      <div class="w-12 h-12 rounded-2xl bg-zinc-800 text-zinc-400 flex items-center justify-center mx-auto mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707-.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-        </svg>
-      </div>
       <p class="text-sm font-bold text-zinc-200">目前沒有符合條件的項目</p>
       <p class="text-xs text-zinc-500 mt-1">請嘗試清除搜尋關鍵字或切換其他篩選狀態</p>
     </div>
   </main>
 
-  <!-- 頁尾 -->
   <footer class="mt-10 border-t border-workshop-border bg-[#0b0b0d]">
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
       <div class="text-center sm:text-left">
@@ -196,13 +162,9 @@
   <!-- 1. 商品詳情彈窗 -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-lg bg-workshop-surface border border-workshop-border rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col animate-fade-in">
-      <div class="relative aspect-[4/3] bg-zinc-900 shrink-0">
+      <div class="relative aspect-[4/3] bg-zinc-900 shrink-0 overflow-hidden">
         <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
-        <button id="closeDetailBtn" type="button" aria-label="關閉詳情" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button id="closeDetailBtn" type="button" aria-label="關閉詳情" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition">✕</button>
         <span id="detailBadge" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-lg"></span>
       </div>
       <div class="p-5 overflow-y-auto space-y-4">
@@ -211,33 +173,23 @@
           <h2 id="detailTitle" class="text-xl font-extrabold text-white leading-snug"></h2>
           <p id="detailPrice" class="text-2xl font-black text-orange-400 mt-1.5"></p>
         </div>
-
         <div class="p-3.5 rounded-xl bg-workshop-card border border-workshop-border">
           <p id="detailSpecLabel" class="text-[11px] text-zinc-400 font-medium mb-1">規格資訊</p>
           <p id="detailSpecs" class="text-sm font-semibold text-zinc-100"></p>
         </div>
-
         <div>
           <p class="text-xs text-zinc-400 font-medium mb-1">商品說明與備註</p>
           <p id="detailDesc" class="text-sm text-zinc-300 whitespace-pre-line leading-relaxed"></p>
         </div>
-
         <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <a id="detailLineBtn" href="https://line.me/R/" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/20 transition active:scale-95">
-            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
             </svg>
             <span>預約看車（官方 LINE）</span>
           </a>
-          <a href="tel:0985712423" class="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-            <span>撥打電話預約／詢問</span>
-          </a>
-          <a href="https://maps.app.goo.gl/mysvaqz4UspsmuMM8?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-100 border border-workshop-border text-sm font-semibold transition active:scale-95">
-            <span>Google 地圖導航</span>
-          </a>
+          <a href="tel:0985712423" class="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">撥打電話預約／詢問</a>
+          <a href="https://maps.app.goo.gl/mysvaqz4UspsmuMM8?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-100 border border-workshop-border text-sm font-semibold transition active:scale-95">Google 地圖導航</a>
         </div>
       </div>
     </div>
@@ -250,16 +202,13 @@
         <h3 class="text-lg font-extrabold text-white">管理員登入</h3>
         <button id="closeLoginBtn" type="button" class="text-zinc-400 hover:text-white p-1">✕</button>
       </div>
-      <p class="text-xs text-zinc-400 mb-4">登入後可新增、編輯、刪除成車與零件，並可修改管理密碼。</p>
       <form id="loginForm" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-zinc-300 mb-1.5">管理員密碼</label>
           <input id="loginPwdInput" type="password" inputmode="text" placeholder="請輸入管理員密碼" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white" />
           <p id="loginErrMsg" class="hidden text-xs text-red-400 mt-1.5"></p>
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">
-          登入後台
-        </button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">登入後台</button>
       </form>
     </div>
   </div>
@@ -306,30 +255,30 @@
         </div>
 
         <div class="space-y-2.5">
-          <label class="block text-xs font-semibold text-zinc-300">照片上傳或網址</label>
+          <label class="block text-xs font-semibold text-zinc-300">照片上傳或網址（固定 4:3 裁切）</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#0f0f11] hover:bg-zinc-800 border border-dashed border-workshop-border text-xs font-semibold text-zinc-200 cursor-pointer transition">
               <span>選擇手機／電腦照片</span>
-              <input id="itemImgFile" type="file" accept="image/*" class="hidden" />
+              <input id="itemImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" class="hidden" />
             </label>
             <input id="itemImgUrl" type="url" placeholder="或貼上圖片網址 (https://...)" class="w-full px-3 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-xs text-white placeholder:text-zinc-500" />
           </div>
 
-          <div id="imgPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-workshop-border bg-zinc-900 aspect-[4/3] select-none touch-none">
-            <img id="imgPreview" src="" alt="預覽圖" draggable="false" class="w-full h-full object-cover origin-center cursor-grab active:cursor-grabbing" />
-            <div class="pointer-events-none absolute inset-0 border-2 border-orange-400/60"></div>
-            <button id="clearImgBtn" type="button" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/75 text-[11px] text-white hover:bg-red-600 transition">移除圖片</button>
+          <div id="imgPreviewWrap" class="hidden relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-workshop-border bg-zinc-950 select-none touch-none">
+            <img id="imgPreview" src="" alt="預覽圖" draggable="false" class="w-full h-full object-contain pointer-events-none" />
+            <div id="cropBox" class="absolute border-2 border-orange-400 bg-orange-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.55)] cursor-move" style="left:10%;top:10%;width:80%;height:80%;">
+              <span data-handle="nw" class="crop-handle absolute -top-2 -left-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nwse-resize"></span>
+              <span data-handle="ne" class="crop-handle absolute -top-2 -right-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nesw-resize"></span>
+              <span data-handle="sw" class="crop-handle absolute -bottom-2 -left-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nesw-resize"></span>
+              <span data-handle="se" class="crop-handle absolute -bottom-2 -right-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nwse-resize"></span>
+            </div>
+            <button id="clearImgBtn" type="button" class="z-10 absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/75 text-[11px] text-white hover:bg-red-600 transition">移除圖片</button>
           </div>
 
-          <div id="cropControls" class="hidden p-3 rounded-xl bg-[#0f0f11] border border-workshop-border space-y-2">
+          <div id="cropControls" class="hidden p-3 rounded-xl bg-[#0f0f11] border border-workshop-border">
             <div class="flex items-center justify-between text-[11px] text-zinc-300">
-              <span>拖曳照片調整顯示範圍，或用滑桿縮放（4:3）</span>
-              <button id="resetCropBtn" type="button" class="text-orange-400 hover:text-orange-300 font-semibold">重設</button>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <span class="text-[11px] text-zinc-400 shrink-0">縮放</span>
-              <input id="cropZoomRange" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-orange-500" />
-              <span id="cropZoomLabel" class="text-[11px] text-zinc-300 w-10 text-right">1.0x</span>
+              <span>拖曳框內移動、拉四角調整 4:3 範圍</span>
+              <button id="resetCropBtn" type="button" class="text-orange-400 hover:text-orange-300 font-semibold">重設裁切框</button>
             </div>
           </div>
         </div>
@@ -396,12 +345,11 @@
   <!-- 5. 刪除確認彈窗 -->
   <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-xs bg-workshop-surface border border-workshop-border rounded-2xl p-5 text-center shadow-2xl animate-fade-in">
-      <div class="w-12 h-12 rounded-2xl bg-red-500/15 text-red-400 flex items-center justify-center mx-auto mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-        </svg>
+      <div class="flex items-center justify-between mb-2">
+        <span class="w-6"></span>
+        <h3 class="text-base font-bold text-white">確定刪除此項目？</h3>
+        <button id="closeDeleteBtn" type="button" class="text-zinc-400 hover:text-white p-1 w-6">✕</button>
       </div>
-      <h3 class="text-base font-bold text-white mb-1">確定刪除此項目？</h3>
       <p id="deleteTargetName" class="text-xs text-zinc-400 mb-5 truncate"></p>
       <div class="grid grid-cols-2 gap-2.5">
         <button id="cancelDeleteBtn" type="button" class="py-2 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-200 text-sm font-semibold border border-workshop-border transition">取消</button>
@@ -410,10 +358,8 @@
     </div>
   </div>
 
-  <!-- 提示訊息 Toast -->
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-zinc-900 border border-workshop-border text-sm font-semibold text-white shadow-2xl whitespace-nowrap"></div>
 
-  <!-- 主程式邏輯（支援 Firebase 雲端同步與本機預覽雙模式） -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -433,7 +379,6 @@
     const LOCAL_PWD_KEY = 'pvh_inventory_admin_pwd_v1';
     const LOCAL_LINE_KEY = 'pvh_inventory_line_url_v1';
     const DEFAULT_LINE_URL = 'https://line.me/R/';
-
     const FALLBACK_IMG = 'https://placehold.co/800x600/18181b/f97316?text=P.V.H+%E5%90%8D%E5%8C%A0%E5%B7%A5%E5%9D%8A';
 
     const STATUS_OPTIONS = {
@@ -450,6 +395,7 @@
         status: '現車在庫',
         specs: '2022 年 / 9,800 km',
         image: 'https://placehold.co/800x600/1f1f23/f97316?text=SYM+DRG+158',
+        aspectRatio: '4/3',
         description: '原漆無倒無摔，剛完成大保養（傳動清潔、機油齒輪油更換）。\n虎尾現場可預約看車試坐。',
         createdAt: 1730000001000,
       },
@@ -461,6 +407,7 @@
         status: '預約中',
         specs: '2021 年 / 14,200 km',
         image: 'https://placehold.co/800x600/1f1f23/f97316?text=Cygnus+Gryphus+125',
+        aspectRatio: '4/3',
         description: '引擎安靜好發，前輪胎肉八成新，代步改裝皆宜。\n歡迎來電詢問最新保留狀況。',
         createdAt: 1730000002000,
       },
@@ -472,6 +419,7 @@
         status: '現貨供應',
         specs: '制動系統 / 正品公司貨',
         image: 'https://placehold.co/800x600/1f1f23/f97316?text=Brembo+4-Piston',
+        aspectRatio: '4/3',
         description: '經典高 CP 值煞車升級首選，店內現貨可配合卡座與金屬油管現場安裝。',
         createdAt: 1730000003000,
       },
@@ -483,6 +431,7 @@
         status: '剩餘少量',
         specs: '懸吊系統 / 客製配色',
         image: 'https://placehold.co/800x600/1f1f23/f97316?text=GJMS+GP5-RT',
+        aspectRatio: '4/3',
         description: '伸壓側可調阻尼設定，提升過彎支撐性與路感回饋，剩餘少量現貨供應。',
         createdAt: 1730000004000,
       },
@@ -501,7 +450,8 @@
     let adminPassword = '1111';
     let officialLineUrl = DEFAULT_LINE_URL;
     let currentImageData = '';
-    let cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
+    let currentObjectUrl = '';
+    let cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: false };
     let pendingDeleteId = null;
 
     const $ = (id) => document.getElementById(id);
@@ -515,92 +465,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    function updateImgPreview(src, isUrl = false) {
-      const wrap = $('imgPreviewWrap');
-      const img = $('imgPreview');
-      const controls = $('cropControls');
-      if (src) {
-        img.src = src;
-        wrap.classList.remove('hidden');
-        cropState.isUrl = isUrl && !src.startsWith('data:');
-        controls.classList.toggle('hidden', cropState.isUrl);
-        applyCropTransform();
-      } else {
-        img.src = '';
-        wrap.classList.add('hidden');
-        controls.classList.add('hidden');
-      }
-    }
-
-    function applyCropTransform() {
-      const img = $('imgPreview');
-      img.style.transform = `translate(${cropState.offsetX}px, ${cropState.offsetY}px) scale(${cropState.scale})`;
-      $('cropZoomRange').value = String(cropState.scale);
-      $('cropZoomLabel').textContent = `${cropState.scale.toFixed(1)}x`;
-    }
-
-    function resetCropState() {
-      cropState = { ...cropState, scale: 1, offsetX: 0, offsetY: 0 };
-      applyCropTransform();
-    }
-
-    function loadImageElement(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onerror = () => reject(new Error('圖片格式無法解析'));
-        img.onload = () => resolve(img);
-        img.src = src;
-      });
-    }
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('讀取圖片失敗'));
-        reader.onload = (e) => resolve(e.target.result);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function renderCroppedImage(src, state, previewEl) {
-      const img = await loadImageElement(src);
-      const outW = 960;
-      const outH = 720;
-      const canvas = document.createElement('canvas');
-      canvas.width = outW;
-      canvas.height = outH;
-      const ctx = canvas.getContext('2d');
-
-      const imgRatio = img.width / img.height;
-      const boxRatio = outW / outH;
-      let baseW = outW;
-      let baseH = outH;
-      if (imgRatio > boxRatio) {
-        baseH = outH;
-        baseW = outH * imgRatio;
-      } else {
-        baseW = outW;
-        baseH = outW / imgRatio;
-      }
-
-      const previewW = Math.max(previewEl?.clientWidth || 320, 1);
-      const ratioScale = outW / previewW;
-      const drawW = baseW * state.scale;
-      const drawH = baseH * state.scale;
-      const drawX = (outW - drawW) / 2 + state.offsetX * ratioScale;
-      const drawY = (outH - drawH) / 2 + state.offsetY * ratioScale;
-
-      ctx.fillStyle = '#18181b';
-      ctx.fillRect(0, 0, outW, outH);
-      ctx.drawImage(img, drawX, drawY, drawW, drawH);
-
-      return canvas.toDataURL('image/jpeg', 0.76);
-    }
-
     function formatPrice(val) {
       const n = Number(val);
-      if (Number.isNaN(n)) return 'NT$ 0';
-      return 'NT$ ' + n.toLocaleString('zh-TW');
+      return 'NT$ ' + (Number.isNaN(n) ? 0 : n).toLocaleString('zh-TW');
     }
 
     function getStatusBadgeClass(status) {
@@ -615,11 +482,10 @@
 
     function setSyncStatus(mode) {
       const badge = $('syncBadge');
-      if (mode === 'cloud') {
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>雲端即時同步</span>';
-      } else {
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>本機預覽模式</span>';
-      }
+      if (!badge) return;
+      badge.innerHTML = mode === 'cloud'
+        ? '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>雲端即時同步</span>'
+        : '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>本機預覽模式</span>';
     }
 
     let toastTimer = null;
@@ -627,9 +493,7 @@
       const el = $('toast');
       el.textContent = msg;
       el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl border text-sm font-semibold text-white shadow-2xl whitespace-nowrap ${
-        isError
-          ? 'bg-red-950 border-red-500/50 text-red-200'
-          : 'bg-zinc-900 border-orange-500/40 text-white'
+        isError ? 'bg-red-950 border-red-500/50 text-red-200' : 'bg-zinc-900 border-orange-500/40 text-white'
       }`;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
@@ -637,11 +501,7 @@
     }
 
     function saveLocalItems() {
-      try {
-        localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(items));
-      } catch (err) {
-        console.warn('localStorage 寫入失敗：', err);
-      }
+      try { localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(items)); } catch (_) {}
     }
 
     function loadLocalState() {
@@ -649,7 +509,6 @@
       if (savedPwd) adminPassword = savedPwd;
       const savedLine = localStorage.getItem(LOCAL_LINE_KEY);
       if (savedLine) officialLineUrl = savedLine;
-
       try {
         const raw = localStorage.getItem(LOCAL_ITEMS_KEY);
         if (raw) {
@@ -659,20 +518,14 @@
             return;
           }
         }
-      } catch (err) {
-        console.warn('localStorage 讀取失敗：', err);
-      }
+      } catch (_) {}
       items = [...SEED_ITEMS];
       saveLocalItems();
     }
 
     function resolveFirebaseConfig() {
       if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          return JSON.parse(__firebase_config);
-        } catch (err) {
-          console.warn('環境 Firebase 設定解析失敗：', err);
-        }
+        try { return JSON.parse(__firebase_config); } catch (_) {}
       }
       if (MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId) {
         return MANUAL_FIREBASE_CONFIG;
@@ -687,7 +540,6 @@
           const app = initializeApp(firebaseConfig);
           db = getFirestore(app);
           auth = getAuth(app);
-
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             await signInWithCustomToken(auth, __initial_auth_token);
           } else {
@@ -702,48 +554,43 @@
             catalogRef,
             (snapshot) => {
               const cloudItems = [];
-              snapshot.forEach((docSnap) => {
-                cloudItems.push({ id: docSnap.id, ...docSnap.data() });
-              });
+              snapshot.forEach((docSnap) => cloudItems.push({ id: docSnap.id, ...docSnap.data() }));
               cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
               items = cloudItems.length > 0 ? cloudItems : [...SEED_ITEMS];
               renderAll();
             },
             (err) => {
-              console.error('目錄監聽錯誤：', err);
-              loadLocalState();
-              renderAll();
+              console.warn('庫存監聽失敗：', err);
             }
           );
 
-          const pwdDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'admin');
           onSnapshot(
-            pwdDocRef,
+            doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'admin'),
             (snap) => {
-              if (snap.exists() && snap.data().password) {
-                adminPassword = String(snap.data().password);
-              }
+              if (snap.exists() && snap.data().password) adminPassword = String(snap.data().password);
             },
-            (err) => console.error('密碼設定監聽錯誤：', err)
+            (err) => {
+              console.warn('密碼監聽失敗：', err);
+            }
           );
 
-          const lineDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'line');
           onSnapshot(
-            lineDocRef,
+            doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'line'),
             (snap) => {
               if (snap.exists() && snap.data().url) {
                 officialLineUrl = String(snap.data().url);
                 applyLineLinks();
               }
             },
-            (err) => console.error('LINE 設定監聽錯誤：', err)
+            (err) => {
+              console.warn('LINE 監聽失敗：', err);
+            }
           );
           return;
         } catch (err) {
           console.warn('雲端初始化失敗，改用本機預覽模式：', err);
         }
       }
-
       useCloud = false;
       setSyncStatus('local');
       loadLocalState();
@@ -760,17 +607,12 @@
     function renderFilterBar() {
       const filters = ['全部', ...STATUS_OPTIONS[activeTab]];
       const bar = $('filterBar');
-      bar.innerHTML = filters
-        .map((f) => {
-          const active = f === activeFilter;
-          return `<button type="button" data-filter="${escapeHtml(f)}" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition ${
-            active
-              ? 'bg-orange-500 text-white shadow-sm'
-              : 'bg-workshop-surface text-zinc-400 border border-workshop-border hover:text-zinc-200'
-          }">${escapeHtml(f)}</button>`;
-        })
-        .join('');
-
+      bar.innerHTML = filters.map((f) => {
+        const active = f === activeFilter;
+        return `<button type="button" data-filter="${escapeHtml(f)}" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition ${
+          active ? 'bg-orange-500 text-white shadow-sm' : 'bg-workshop-surface text-zinc-400 border border-workshop-border hover:text-zinc-200'
+        }">${escapeHtml(f)}</button>`;
+      }).join('');
       bar.querySelectorAll('button[data-filter]').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeFilter = btn.dataset.filter;
@@ -781,11 +623,8 @@
     }
 
     function renderCountsAndTabs() {
-      const bikeCount = items.filter((i) => i.category === 'bike').length;
-      const partCount = items.filter((i) => i.category === 'part').length;
-      $('countBikes').textContent = `(${bikeCount})`;
-      $('countParts').textContent = `(${partCount})`;
-
+      $('countBikes').textContent = `(${items.filter((i) => i.category === 'bike').length})`;
+      $('countParts').textContent = `(${items.filter((i) => i.category === 'part').length})`;
       const tabBikes = $('tabBikes');
       const tabParts = $('tabParts');
       if (activeTab === 'bike') {
@@ -811,56 +650,50 @@
 
       const grid = $('catalogGrid');
       const empty = $('emptyState');
-
       if (filtered.length === 0) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
         return;
       }
-
       empty.classList.add('hidden');
-      grid.innerHTML = filtered
-        .map((item) => {
-          const safeImg = item.image ? escapeHtml(item.image) : FALLBACK_IMG;
-          const badgeClass = getStatusBadgeClass(item.status);
-          const adminBtns = isAdmin
-            ? `<div class="mt-3 pt-3 border-t border-workshop-border grid grid-cols-2 gap-2">
-                <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-orange-300 text-xs font-bold border border-workshop-border transition">編輯</button>
-                <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="py-1.5 rounded-lg bg-red-500/15 hover:bg-red-600 text-red-300 hover:text-white text-xs font-bold border border-red-500/30 transition">刪除</button>
-              </div>`
-            : '';
-
-          return `
-            <article class="group rounded-2xl bg-workshop-surface border border-workshop-border hover:border-orange-500/50 overflow-hidden flex flex-col transition shadow-lg shadow-black/20">
-              <button type="button" data-action="detail" data-id="${escapeHtml(item.id)}" class="text-left w-full flex-1 flex flex-col focus:outline-none">
-                <div class="relative aspect-[4/3] w-full bg-zinc-900 overflow-hidden">
-                  <img src="${safeImg}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                  <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${badgeClass}">${escapeHtml(item.status)}</span>
+      grid.innerHTML = filtered.map((item) => {
+        const safeImg = item.image ? escapeHtml(item.image) : FALLBACK_IMG;
+        const badgeClass = getStatusBadgeClass(item.status);
+        const adminBtns = isAdmin
+          ? `<div class="mt-3 pt-3 border-t border-workshop-border grid grid-cols-2 gap-2">
+              <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-orange-300 text-xs font-bold border border-workshop-border transition">編輯</button>
+              <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="py-1.5 rounded-lg bg-red-500/15 hover:bg-red-600 text-red-300 hover:text-white text-xs font-bold border border-red-500/30 transition">刪除</button>
+            </div>`
+          : '';
+        return `
+          <article class="group rounded-2xl bg-workshop-surface border border-workshop-border hover:border-orange-500/50 overflow-hidden flex flex-col transition shadow-lg shadow-black/20">
+            <button type="button" data-action="detail" data-id="${escapeHtml(item.id)}" class="text-left w-full flex-1 flex flex-col focus:outline-none">
+              <div class="relative aspect-[4/3] w-full bg-zinc-900 overflow-hidden">
+                <img src="${safeImg}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${badgeClass}">${escapeHtml(item.status)}</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-white line-clamp-2 leading-snug">${escapeHtml(item.name)}</h2>
+                  <p class="text-xs text-zinc-400 mt-1 line-clamp-1">${escapeHtml(item.specs || '')}</p>
                 </div>
-                <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-                  <div>
-                    <h3 class="text-base font-extrabold text-white line-clamp-1 group-hover:text-orange-400 transition">${escapeHtml(item.name)}</h3>
-                    <p class="text-xs text-zinc-400 mt-1 line-clamp-1">${escapeHtml(item.specs || '現場確認規格')}</p>
-                  </div>
-                  <p class="text-lg font-black text-orange-400">${formatPrice(item.price)}</p>
-                </div>
-              </button>
-              ${adminBtns ? `<div class="px-4 pb-4 -mt-2">${adminBtns}</div>` : ''}
-            </article>
-          `;
-        })
-        .join('');
+                <p class="text-base sm:text-lg font-black text-orange-400">${formatPrice(item.price)}</p>
+              </div>
+            </button>
+            ${adminBtns ? `<div class="px-4 pb-4">${adminBtns}</div>` : ''}
+          </article>
+        `;
+      }).join('');
 
-      grid.querySelectorAll('button[data-action]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
+      grid.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', (e) => {
           e.stopPropagation();
-          const id = btn.dataset.id;
-          const action = btn.dataset.action;
-          const target = items.find((x) => x.id === id);
-          if (!target) return;
-          if (action === 'detail') openDetailModal(target);
-          if (action === 'edit') openItemModal(target);
-          if (action === 'delete') openDeleteModal(target);
+          const action = el.dataset.action;
+          const item = items.find((i) => i.id === el.dataset.id);
+          if (!item) return;
+          if (action === 'detail') openDetailModal(item);
+          if (action === 'edit') openItemModal(item);
+          if (action === 'delete') openDeleteModal(item);
         });
       });
     }
@@ -873,237 +706,316 @@
 
     function openDetailModal(item) {
       $('detailImg').src = item.image || FALLBACK_IMG;
-      $('detailImg').onerror = () => { $('detailImg').src = FALLBACK_IMG; };
       $('detailBadge').textContent = item.status || '';
-      $('detailBadge').className = `absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-lg backdrop-blur-md ${getStatusBadgeClass(item.status)}`;
+      $('detailBadge').className = `absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-lg ${getStatusBadgeClass(item.status)}`;
       $('detailCategoryLabel').textContent = item.category === 'bike' ? '現有成車' : '機車零件／改裝品';
       $('detailTitle').textContent = item.name || '';
       $('detailPrice').textContent = formatPrice(item.price);
-      $('detailSpecLabel').textContent = item.category === 'bike' ? '年份／里程' : '品牌／分類';
-      $('detailSpecs').textContent = item.specs || '歡迎來電詢問詳細規格';
-      $('detailDesc').textContent = item.description || '無額外備註，歡迎來電或至虎尾店面現場確認。';
+      $('detailSpecLabel').textContent = item.category === 'bike' ? '年份／里程' : '規格／適用資訊';
+      $('detailSpecs').textContent = item.specs || '詳洽現場';
+      $('detailDesc').textContent = item.description || '歡迎預約看車或洽詢。';
       $('detailModal').classList.remove('hidden');
     }
 
-    function closeDetailModal() {
-      $('detailModal').classList.add('hidden');
-    }
+    function closeDetailModal() { $('detailModal').classList.add('hidden'); }
+    function openLoginModal() { $('loginPwdInput').value = ''; $('loginErrMsg').classList.add('hidden'); $('loginModal').classList.remove('hidden'); }
+    function closeLoginModal() { $('loginModal').classList.add('hidden'); }
 
-    function openLoginModal() {
-      $('loginPwdInput').value = '';
-      $('loginErrMsg').classList.add('hidden');
-      $('loginModal').classList.remove('hidden');
-      setTimeout(() => $('loginPwdInput').focus(), 50);
-    }
-
-    function closeLoginModal() {
-      $('loginModal').classList.add('hidden');
-    }
-
-    function setAdminState(loggedIn) {
-      isAdmin = loggedIn;
-      $('adminToolbar').classList.toggle('hidden', !loggedIn);
-      $('adminEntryLabel').textContent = loggedIn ? '後台中' : '管理員';
+    function setAdminState(active) {
+      isAdmin = active;
+      $('adminToolbar').classList.toggle('hidden', !active);
+      $('adminEntryLabel').textContent = active ? '後台選單' : '管理員';
       renderGrid();
     }
 
-    function syncCategoryStatusSelect(category, selectedStatus = '') {
-      const sel = $('itemStatus');
+    function syncCategoryStatusSelect(category, selectedValue = '') {
       const opts = STATUS_OPTIONS[category] || STATUS_OPTIONS.bike;
+      const sel = $('itemStatus');
       sel.innerHTML = opts.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-      if (selectedStatus && opts.includes(selectedStatus)) {
-        sel.value = selectedStatus;
+      if (selectedValue && opts.includes(selectedValue)) sel.value = selectedValue;
+      $('itemSpecsLabel').textContent = category === 'bike' ? '年份／里程' : '規格／適用資訊';
+    }
+
+    function applyCropTransform() {
+      const box = $('cropBox');
+      if (!box) return;
+      box.style.left = `${(cropRect.x * 100).toFixed(2)}%`;
+      box.style.top = `${(cropRect.y * 100).toFixed(2)}%`;
+      box.style.width = `${(cropRect.w * 100).toFixed(2)}%`;
+      box.style.height = `${(cropRect.h * 100).toFixed(2)}%`;
+    }
+
+    function revokeCurrentObjectUrl() {
+      if (currentObjectUrl) {
+        try { URL.revokeObjectURL(currentObjectUrl); } catch (_) {}
+        currentObjectUrl = '';
       }
-      $('itemSpecsLabel').textContent = category === 'bike' ? '年份／里程' : '品牌／分類';
-      $('itemSpecs').placeholder = category === 'bike' ? '例如：2023 年 / 6,500 km' : '例如：制動系統 / 正品公司貨';
+    }
+
+    function resetCropState() {
+      cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: cropRect.isUrl };
+      applyCropTransform();
+    }
+
+    function updateImgPreview(src, isUrl = false) {
+      const wrap = $('imgPreviewWrap');
+      const img = $('imgPreview');
+      const box = $('cropBox');
+      const controls = $('cropControls');
+      if (src) {
+        img.src = src;
+        wrap.classList.remove('hidden');
+        cropRect.isUrl = isUrl && !src.startsWith('data:') && !src.startsWith('blob:');
+        box.classList.toggle('hidden', cropRect.isUrl);
+        controls.classList.toggle('hidden', cropRect.isUrl);
+        applyCropTransform();
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        controls.classList.add('hidden');
+      }
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (!src.startsWith('data:') && !src.startsWith('blob:')) {
+          img.crossOrigin = 'anonymous';
+        }
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function renderCropped4by3(src, rect) {
+      const img = await loadImageElement(src);
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+
+      const wrap = $('imgPreviewWrap');
+      const wrapW = Math.max(wrap?.clientWidth || 400, 1);
+      const wrapH = Math.max(wrap?.clientHeight || 300, 1);
+      const imgRatio = img.width && img.height ? img.width / img.height : 4 / 3;
+      const wrapRatio = wrapW / wrapH;
+
+      let drawW = wrapW;
+      let drawH = wrapH;
+      let offsetX = 0;
+      let offsetY = 0;
+      if (imgRatio > wrapRatio) {
+        drawH = wrapW / imgRatio;
+        offsetY = (wrapH - drawH) / 2;
+      } else {
+        drawW = wrapH * imgRatio;
+        offsetX = (wrapW - drawW) / 2;
+      }
+
+      const boxX = rect.x * wrapW;
+      const boxY = rect.y * wrapH;
+      const boxW = Math.max(rect.w * wrapW, 1);
+      const boxH = Math.max(rect.h * wrapH, 1);
+
+      const rawSx = ((boxX - offsetX) / drawW) * img.width;
+      const rawSy = ((boxY - offsetY) / drawH) * img.height;
+      const rawSw = (boxW / drawW) * img.width;
+      const rawSh = (boxH / drawH) * img.height;
+
+      // 計算與原圖的交集，並同步換算目標畫布位置，避免直圖超出邊界時被橫向拉寬變形
+      const sx = Math.max(0, rawSx);
+      const sy = Math.max(0, rawSy);
+      const ex = Math.min(img.width, rawSx + rawSw);
+      const ey = Math.min(img.height, rawSy + rawSh);
+      const sw = ex - sx;
+      const sh = ey - sy;
+
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (sw > 0 && sh > 0) {
+        const dx = ((sx - rawSx) / rawSw) * canvas.width;
+        const dy = ((sy - rawSy) / rawSh) * canvas.height;
+        const dw = (sw / rawSw) * canvas.width;
+        const dh = (sh / rawSh) * canvas.height;
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+      return canvas.toDataURL('image/jpeg', 0.82);
     }
 
     function openItemModal(item = null) {
-      $('itemForm').reset();
+      revokeCurrentObjectUrl();
+      $('editItemId').value = item ? item.id : '';
+      $('itemModalTitle').textContent = item ? '編輯項目' : '新增項目';
+      const category = item ? item.category : activeTab;
+      $('itemCategory').value = category;
+      syncCategoryStatusSelect(category, item ? item.status : '');
+      $('itemName').value = item ? item.name : '';
+      $('itemPrice').value = item ? item.price : '';
+      $('itemSpecs').value = item ? item.specs : '';
+      $('itemDesc').value = item ? item.description : '';
       $('itemImgFile').value = '';
-      if (item) {
-        $('itemModalTitle').textContent = '編輯項目';
-        $('editItemId').value = item.id;
-        $('itemCategory').value = item.category || 'bike';
-        syncCategoryStatusSelect(item.category || 'bike', item.status);
-        $('itemName').value = item.name || '';
-        $('itemPrice').value = item.price ?? '';
-        $('itemSpecs').value = item.specs || '';
-        $('itemDesc').value = item.description || '';
-        currentImageData = item.image || '';
-        const isData = currentImageData.startsWith('data:');
-        $('itemImgUrl').value = isData ? '' : currentImageData;
-        cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: !isData };
-        updateImgPreview(currentImageData, !isData);
-      } else {
-        $('itemModalTitle').textContent = '新增項目';
-        $('editItemId').value = '';
-        $('itemCategory').value = activeTab;
-        syncCategoryStatusSelect(activeTab);
-        currentImageData = '';
-        $('itemImgUrl').value = '';
-        cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
-        updateImgPreview('');
-      }
+      currentImageData = item ? item.image || '' : '';
+      const isUrl = currentImageData && !currentImageData.startsWith('data:');
+      $('itemImgUrl').value = isUrl ? currentImageData : '';
+      cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: Boolean(isUrl) };
+      updateImgPreview(currentImageData, Boolean(isUrl));
       $('itemModal').classList.remove('hidden');
     }
 
     function closeItemModal() {
+      revokeCurrentObjectUrl();
       $('itemModal').classList.add('hidden');
     }
-
-    function openDeleteModal(item) {
-      pendingDeleteId = item.id;
-      $('deleteTargetName').textContent = item.name || '';
-      $('deleteModal').classList.remove('hidden');
-    }
-
-    function closeDeleteModal() {
-      pendingDeleteId = null;
-      $('deleteModal').classList.add('hidden');
-    }
-
-    function openPwdModal() {
-      $('pwdForm').reset();
-      $('pwdErrMsg').classList.add('hidden');
-      $('pwdModal').classList.remove('hidden');
-    }
-
-    function closePwdModal() {
-      $('pwdModal').classList.add('hidden');
-    }
-
-    function openLineModal() {
-      $('lineForm').reset();
-      $('lineUrlInput').value = officialLineUrl;
-      $('lineErrMsg').classList.add('hidden');
-      $('lineModal').classList.remove('hidden');
-    }
-
-    function closeLineModal() {
-      $('lineModal').classList.add('hidden');
-    }
+    function openDeleteModal(item) { pendingDeleteId = item.id; $('deleteTargetName').textContent = item.name || ''; $('deleteModal').classList.remove('hidden'); }
+    function closeDeleteModal() { pendingDeleteId = null; $('deleteModal').classList.add('hidden'); }
+    function openPwdModal() { $('newPwdInput').value = ''; $('confirmPwdInput').value = ''; $('pwdErrMsg').classList.add('hidden'); $('pwdModal').classList.remove('hidden'); }
+    function closePwdModal() { $('pwdModal').classList.add('hidden'); }
+    function openLineModal() { $('lineUrlInput').value = officialLineUrl || DEFAULT_LINE_URL; $('lineErrMsg').classList.add('hidden'); $('lineModal').classList.remove('hidden'); }
+    function closeLineModal() { $('lineModal').classList.add('hidden'); }
 
     function bindEvents() {
-      $('tabBikes').addEventListener('click', () => {
-        activeTab = 'bike';
-        activeFilter = '全部';
-        renderAll();
-      });
-
-      $('tabParts').addEventListener('click', () => {
-        activeTab = 'part';
-        activeFilter = '全部';
-        renderAll();
-      });
-
-      $('searchInput').addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderGrid();
-      });
-
-      $('adminEntryBtn').addEventListener('click', () => {
-        if (isAdmin) {
-          $('adminToolbar').scrollIntoView({ behavior: 'smooth' });
-        } else {
-          openLoginModal();
-        }
-      });
-
-      $('logoutBtn').addEventListener('click', () => {
-        setAdminState(false);
-        showToast('已登出管理後台');
-      });
-
-      $('openAddBtn').addEventListener('click', () => openItemModal(null));
-      $('openLineBtn').addEventListener('click', () => openLineModal());
-      $('openPwdBtn').addEventListener('click', () => openPwdModal());
-
-      [
-        ['detailModal', closeDetailModal],
-        ['loginModal', closeLoginModal],
-        ['itemModal', closeItemModal],
-        ['lineModal', closeLineModal],
-        ['pwdModal', closePwdModal],
-        ['deleteModal', closeDeleteModal],
-      ].forEach(([id, fn]) => {
-        $(id).addEventListener('click', (e) => {
-          if (e.target.id === id) fn();
-        });
-      });
+      $('tabBikes').addEventListener('click', () => { activeTab = 'bike'; activeFilter = '全部'; renderAll(); });
+      $('tabParts').addEventListener('click', () => { activeTab = 'part'; activeFilter = '全部'; renderAll(); });
+      $('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value || ''; renderGrid(); });
 
       $('closeDetailBtn').addEventListener('click', closeDetailModal);
-      $('closeLoginBtn').addEventListener('click', closeLoginModal);
-      $('closeItemBtn').addEventListener('click', closeItemModal);
-      $('cancelItemBtn').addEventListener('click', closeItemModal);
-      $('closeLineBtn').addEventListener('click', closeLineModal);
-      $('cancelLineBtn').addEventListener('click', closeLineModal);
-      $('closePwdBtn').addEventListener('click', closePwdModal);
-      $('cancelPwdBtn').addEventListener('click', closePwdModal);
-      $('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+      $('detailModal').addEventListener('click', (e) => { if (e.target === $('detailModal')) closeDetailModal(); });
 
+      $('adminEntryBtn').addEventListener('click', () => {
+        if (isAdmin) $('adminToolbar').classList.toggle('hidden');
+        else openLoginModal();
+      });
+      $('closeLoginBtn').addEventListener('click', closeLoginModal);
+      $('loginModal').addEventListener('click', (e) => { if (e.target === $('loginModal')) closeLoginModal(); });
       $('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const inputPwd = $('loginPwdInput').value.trim();
+        const err = $('loginErrMsg');
         if (inputPwd === adminPassword) {
+          err.classList.add('hidden');
           closeLoginModal();
           setAdminState(true);
-          showToast('歡迎回來，已進入管理後台');
+          showToast('已登入管理員後台');
         } else {
-          $('loginErrMsg').textContent = '密碼錯誤，請重新輸入';
-          $('loginErrMsg').classList.remove('hidden');
+          err.textContent = '密碼錯誤，請重新輸入';
+          err.classList.remove('hidden');
         }
       });
 
-      $('itemCategory').addEventListener('change', (e) => {
-        syncCategoryStatusSelect(e.target.value);
-      });
+      $('logoutBtn').addEventListener('click', () => { setAdminState(false); showToast('已登出管理員後台'); });
+      $('openAddBtn').addEventListener('click', () => openItemModal(null));
+      $('closeItemBtn').addEventListener('click', closeItemModal);
+      $('cancelItemBtn').addEventListener('click', closeItemModal);
+      $('itemModal').addEventListener('click', (e) => { if (e.target === $('itemModal')) closeItemModal(); });
+      $('itemCategory').addEventListener('change', (e) => syncCategoryStatusSelect(e.target.value));
+
+      $('openPwdBtn').addEventListener('click', openPwdModal);
+      $('closePwdBtn').addEventListener('click', closePwdModal);
+      $('cancelPwdBtn').addEventListener('click', closePwdModal);
+      $('pwdModal').addEventListener('click', (e) => { if (e.target === $('pwdModal')) closePwdModal(); });
+
+      $('openLineBtn').addEventListener('click', openLineModal);
+      $('closeLineBtn').addEventListener('click', closeLineModal);
+      $('cancelLineBtn').addEventListener('click', closeLineModal);
+      $('lineModal').addEventListener('click', (e) => { if (e.target === $('lineModal')) closeLineModal(); });
+
+      $('closeDeleteBtn')?.addEventListener('click', closeDeleteModal);
+      $('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+      $('deleteModal').addEventListener('click', (e) => { if (e.target === $('deleteModal')) closeDeleteModal(); });
 
       $('itemImgFile').addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
+        revokeCurrentObjectUrl();
         try {
-          currentImageData = await readFileAsDataUrl(file);
+          const objectUrl = URL.createObjectURL(file);
+          currentObjectUrl = objectUrl;
+          currentImageData = objectUrl;
           $('itemImgUrl').value = '';
-          cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
-          updateImgPreview(currentImageData, false);
-          showToast('照片已載入，可拖曳或縮放調整範圍');
+          cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: false };
+          updateImgPreview(objectUrl, false);
+          showToast('已載入照片，可拖曳裁切框後儲存');
+          try {
+            const dataUrl = await readFileAsDataUrl(file);
+            if (currentObjectUrl === objectUrl && typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
+              currentImageData = dataUrl;
+            }
+          } catch (_) {
+            // 保留 objectUrl 作為備援，儲存時仍會嘗試轉成 4:3 JPEG
+          }
         } catch (err) {
-          showToast(err.message || '圖片處理失敗', true);
+          console.error(err);
+          showToast('照片讀取失敗，請換一張或改用網址', true);
+        } finally {
+          e.target.value = '';
         }
-      });
-
-      $('cropZoomRange').addEventListener('input', (e) => {
-        cropState.scale = Number(e.target.value) || 1;
-        applyCropTransform();
       });
 
       $('resetCropBtn').addEventListener('click', resetCropState);
 
-      let dragStart = null;
-      $('imgPreviewWrap').addEventListener('pointerdown', (e) => {
-        if (!currentImageData || cropState.isUrl || e.target.id === 'clearImgBtn') return;
-        dragStart = { x: e.clientX - cropState.offsetX, y: e.clientY - cropState.offsetY };
-        $('imgPreviewWrap').setPointerCapture(e.pointerId);
+      let cropDrag = null;
+      $('cropBox').addEventListener('pointerdown', (e) => {
+        if (!currentImageData || cropRect.isUrl) return;
+        e.stopPropagation();
+        const handle = e.target.dataset?.handle || 'move';
+        const wrap = $('imgPreviewWrap');
+        cropDrag = {
+          handle,
+          startX: e.clientX,
+          startY: e.clientY,
+          wrapW: Math.max(wrap.clientWidth, 1),
+          wrapH: Math.max(wrap.clientHeight, 1),
+          origin: { ...cropRect },
+        };
+        $('cropBox').setPointerCapture(e.pointerId);
       });
-
-      $('imgPreviewWrap').addEventListener('pointermove', (e) => {
-        if (!dragStart) return;
-        const maxOffset = 140 * cropState.scale;
-        cropState.offsetX = Math.max(-maxOffset, Math.min(maxOffset, e.clientX - dragStart.x));
-        cropState.offsetY = Math.max(-maxOffset, Math.min(maxOffset, e.clientY - dragStart.y));
+      $('cropBox').addEventListener('pointermove', (e) => {
+        if (!cropDrag) return;
+        const dx = (e.clientX - cropDrag.startX) / cropDrag.wrapW;
+        const dy = (e.clientY - cropDrag.startY) / cropDrag.wrapH;
+        const o = cropDrag.origin;
+        const minSize = 0.25;
+        if (cropDrag.handle === 'move') {
+          cropRect.x = Math.max(0, Math.min(1 - o.w, o.x + dx));
+          cropRect.y = Math.max(0, Math.min(1 - o.h, o.y + dy));
+        } else {
+          let w = o.w;
+          let h = o.h;
+          let x = o.x;
+          let y = o.y;
+          if (cropDrag.handle.includes('e')) w = Math.max(minSize, Math.min(1 - o.x, o.w + dx));
+          if (cropDrag.handle.includes('w')) {
+            const nextX = Math.max(0, Math.min(o.x + o.w - minSize, o.x + dx));
+            w = o.x + o.w - nextX;
+            x = nextX;
+          }
+          h = w;
+          if (cropDrag.handle.includes('n')) y = Math.max(0, o.y + o.h - h);
+          if (y + h > 1) { h = 1 - y; w = h; }
+          cropRect = { ...cropRect, x, y, w, h };
+        }
         applyCropTransform();
       });
-
-      const endDrag = () => { dragStart = null; };
-      $('imgPreviewWrap').addEventListener('pointerup', endDrag);
-      $('imgPreviewWrap').addEventListener('pointercancel', endDrag);
+      const endCropDrag = () => { cropDrag = null; };
+      $('cropBox').addEventListener('pointerup', endCropDrag);
+      $('cropBox').addEventListener('pointercancel', endCropDrag);
 
       $('itemImgUrl').addEventListener('input', (e) => {
         const val = e.target.value.trim();
         if (val) {
           currentImageData = val;
-          cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: true };
+          cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: true };
           updateImgPreview(val, true);
         } else if (!currentImageData.startsWith('data:')) {
           currentImageData = '';
@@ -1112,10 +1024,11 @@
       });
 
       $('clearImgBtn').addEventListener('click', () => {
+        revokeCurrentObjectUrl();
         currentImageData = '';
         $('itemImgFile').value = '';
         $('itemImgUrl').value = '';
-        cropState = { scale: 1, offsetX: 0, offsetY: 0, isUrl: false };
+        cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: false };
         updateImgPreview('', false);
       });
 
@@ -1127,11 +1040,14 @@
         saveBtn.textContent = '儲存中...';
 
         let finalImage = currentImageData || '';
-        if (finalImage && finalImage.startsWith('data:')) {
+        if (finalImage && (finalImage.startsWith('data:') || finalImage.startsWith('blob:'))) {
           try {
-            finalImage = await renderCroppedImage(finalImage, cropState, $('imgPreviewWrap'));
-          } catch (err) {
-            console.warn('裁切失敗，改用原圖：', err);
+            finalImage = await renderCropped4by3(finalImage, cropRect);
+          } catch (cropErr) {
+            console.warn('裁切轉檔失敗，改用原圖讀檔備援：', cropErr);
+            if (finalImage.startsWith('blob:')) {
+              finalImage = editId ? (items.find((i) => i.id === editId)?.image || '') : '';
+            }
           }
         }
 
@@ -1144,9 +1060,8 @@
           specs: $('itemSpecs').value.trim(),
           description: $('itemDesc').value.trim(),
           image: finalImage,
-          createdAt: editId
-            ? items.find((i) => i.id === editId)?.createdAt || Date.now()
-            : Date.now(),
+          aspectRatio: '4/3',
+          createdAt: editId ? items.find((i) => i.id === editId)?.createdAt || Date.now() : Date.now(),
         };
 
         try {
@@ -1164,9 +1079,10 @@
           renderAll();
           showToast(editId ? '已更新項目資料' : '已新增項目');
         } catch (err) {
-          console.error('儲存項目失敗：', err);
+          console.error(err);
           showToast('儲存失敗，請稍後再試', true);
         } finally {
+          revokeCurrentObjectUrl();
           saveBtn.disabled = false;
           saveBtn.textContent = '儲存項目';
         }
@@ -1186,7 +1102,7 @@
           renderAll();
           showToast('已刪除項目');
         } catch (err) {
-          console.error('刪除失敗：', err);
+          console.error(err);
           showToast('刪除失敗，請稍後再試', true);
         }
       });
@@ -1196,42 +1112,21 @@
         const newPwd = $('newPwdInput').value.trim();
         const confirmPwd = $('confirmPwdInput').value.trim();
         const err = $('pwdErrMsg');
-        const btn = $('savePwdBtn');
-
-        if (newPwd.length < 4) {
-          err.textContent = '密碼長度至少需要 4 個字元';
-          err.classList.remove('hidden');
-          return;
-        }
-        if (newPwd !== confirmPwd) {
-          err.textContent = '兩次輸入的密碼不一致';
-          err.classList.remove('hidden');
-          return;
-        }
-
+        if (newPwd.length < 4) { err.textContent = '密碼長度至少需要 4 個字元'; err.classList.remove('hidden'); return; }
+        if (newPwd !== confirmPwd) { err.textContent = '兩次輸入的密碼不一致'; err.classList.remove('hidden'); return; }
         err.classList.add('hidden');
-        btn.disabled = true;
-        btn.textContent = '更新中...';
-
         try {
           if (useCloud && currentUser) {
-            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'admin'), {
-              password: newPwd,
-              updatedAt: Date.now(),
-            });
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'admin'), { password: newPwd, updatedAt: Date.now() });
           } else {
             localStorage.setItem(LOCAL_PWD_KEY, newPwd);
           }
           adminPassword = newPwd;
           closePwdModal();
           showToast('管理員密碼已更新');
-        } catch (error) {
-          console.error('更新密碼失敗：', error);
-          err.textContent = '更新失敗，請稍後再試';
-          err.classList.remove('hidden');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '更新密碼';
+        } catch (err2) {
+          console.error(err2);
+          showToast('更新失敗', true);
         }
       });
 
@@ -1239,24 +1134,11 @@
         e.preventDefault();
         const rawUrl = $('lineUrlInput').value.trim();
         const err = $('lineErrMsg');
-        const btn = $('saveLineBtn');
-
-        if (!/^https?:\/\//i.test(rawUrl)) {
-          err.textContent = '請輸入以 https:// 開頭的有效 LINE 網址';
-          err.classList.remove('hidden');
-          return;
-        }
-
+        if (!/^https?:\/\//i.test(rawUrl)) { err.textContent = '請輸入以 https:// 開頭的有效 LINE 網址'; err.classList.remove('hidden'); return; }
         err.classList.add('hidden');
-        btn.disabled = true;
-        btn.textContent = '儲存中...';
-
         try {
           if (useCloud && currentUser) {
-            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'line'), {
-              url: rawUrl,
-              updatedAt: Date.now(),
-            });
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'line'), { url: rawUrl, updatedAt: Date.now() });
           } else {
             localStorage.setItem(LOCAL_LINE_KEY, rawUrl);
           }
@@ -1264,13 +1146,9 @@
           applyLineLinks();
           closeLineModal();
           showToast('官方 LINE 連結已更新');
-        } catch (error) {
-          console.error('更新 LINE 連結失敗：', error);
-          err.textContent = '更新失敗，請稍後再試';
-          err.classList.remove('hidden');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '儲存連結';
+        } catch (err2) {
+          console.error(err2);
+          showToast('更新失敗', true);
         }
       });
     }
