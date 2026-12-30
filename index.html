@@ -64,9 +64,9 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-800/80 text-zinc-300 border border-workshop-border">
+        <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-800/80 text-zinc-300 border border-workshop-border">
           <span class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          <span>載入中</span>
+          <span>載入中…</span>
         </span>
         <button id="adminEntryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-workshop-surface hover:bg-workshop-card border border-workshop-border text-xs sm:text-sm font-semibold text-zinc-200 transition active:scale-95">
           <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -78,16 +78,17 @@
     </div>
 
     <div id="adminToolbar" class="hidden bg-orange-500/10 border-t border-orange-500/30">
-      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-orange-300">
           <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
           <span>後台管理模式</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="openAddBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/20 transition active:scale-95">＋ 新增項目</button>
-          <button id="openLineBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs sm:text-sm font-semibold transition active:scale-95">設定 LINE</button>
-          <button id="openPwdBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-orange-300 border border-orange-500/30 text-xs sm:text-sm font-semibold transition active:scale-95">修改密碼</button>
-          <button id="logoutBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-zinc-300 border border-workshop-border text-xs sm:text-sm font-medium transition active:scale-95">登出</button>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button id="openAddBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/20 transition active:scale-95">＋ 新增項目</button>
+          <button id="openLineBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs sm:text-sm font-semibold transition active:scale-95">設定 LINE</button>
+          <button id="exportBackupBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-zinc-200 border border-workshop-border text-xs sm:text-sm font-semibold transition active:scale-95">匯出備份</button>
+          <button id="openPwdBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-orange-300 border border-orange-500/30 text-xs sm:text-sm font-semibold transition active:scale-95">修改密碼</button>
+          <button id="logoutBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-workshop-surface hover:bg-workshop-card text-zinc-300 border border-workshop-border text-xs sm:text-sm font-medium transition active:scale-95">登出</button>
         </div>
       </div>
     </div>
@@ -163,10 +164,14 @@
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-lg bg-workshop-surface border border-workshop-border rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col animate-fade-in">
       <div class="relative aspect-[4/3] bg-zinc-900 shrink-0 overflow-hidden">
-        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+        <img id="detailImg" src="" alt="" draggable="false" class="w-full h-full object-cover select-none [touch-action:pan-y]" />
         <button id="closeDetailBtn" type="button" aria-label="關閉詳情" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition">✕</button>
         <span id="detailBadge" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-lg"></span>
+        <button id="detailPrevBtn" type="button" aria-label="上一張照片" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white items-center justify-center backdrop-blur-md transition text-lg leading-none">‹</button>
+        <button id="detailNextBtn" type="button" aria-label="下一張照片" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white items-center justify-center backdrop-blur-md transition text-lg leading-none">›</button>
+        <span id="detailImgCounter" class="hidden absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/60 text-white backdrop-blur-md"></span>
       </div>
+      <div id="detailThumbs" class="hidden px-4 pt-3 flex gap-2 overflow-x-auto no-scrollbar"></div>
       <div class="p-5 overflow-y-auto space-y-4">
         <div>
           <p id="detailCategoryLabel" class="text-[11px] font-semibold text-orange-400 tracking-wide mb-1"></p>
@@ -255,14 +260,19 @@
         </div>
 
         <div class="space-y-2.5">
-          <label class="block text-xs font-semibold text-zinc-300">照片上傳或網址（固定 4:3 裁切）</label>
+          <label class="block text-xs font-semibold text-zinc-300">照片（可多張，最多 8 張；第一張是封面）</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#0f0f11] hover:bg-zinc-800 border border-dashed border-workshop-border text-xs font-semibold text-zinc-200 cursor-pointer transition">
-              <span>選擇手機／電腦照片</span>
-              <input id="itemImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" class="hidden" />
+              <span>選擇手機／電腦照片（可多選）</span>
+              <input id="itemImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" multiple class="hidden" />
             </label>
-            <input id="itemImgUrl" type="url" placeholder="或貼上圖片網址 (https://...)" class="w-full px-3 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-xs text-white placeholder:text-zinc-500" />
+            <div class="flex gap-2">
+              <input id="itemImgUrl" type="url" placeholder="或貼上圖片網址 (https://...)" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-xs text-white placeholder:text-zinc-500" />
+              <button id="addImgUrlBtn" type="button" class="shrink-0 px-3 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-orange-300 text-xs font-bold border border-workshop-border transition">加入</button>
+            </div>
           </div>
+          <p id="imgCountHint" class="text-[11px] text-zinc-500">尚未加入照片。點下方小圖可切換編輯，照片會自動壓縮後再儲存。</p>
+          <div id="imgThumbStrip" class="hidden flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
           <div id="imgPreviewWrap" class="hidden relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-workshop-border bg-zinc-950 select-none touch-none">
             <img id="imgPreview" src="" alt="預覽圖" draggable="false" class="w-full h-full object-contain pointer-events-none" />
@@ -270,9 +280,9 @@
               <span data-handle="nw" class="crop-handle absolute -top-2 -left-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nwse-resize"></span>
               <span data-handle="ne" class="crop-handle absolute -top-2 -right-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nesw-resize"></span>
               <span data-handle="sw" class="crop-handle absolute -bottom-2 -left-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nesw-resize"></span>
-              <span data-handle="se" class="crop-handle absolute -bottom-2 -right-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nwse-resize"></span>
+              <span data-handle="se" class="crop-handle absolute -bottom-2 -right-2 w-5 h-5 rounded-full bg-orange-500 border-2 border-white cursor-nesw-resize"></span>
             </div>
-            <button id="clearImgBtn" type="button" class="z-10 absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/75 text-[11px] text-white hover:bg-red-600 transition">移除圖片</button>
+            <button id="clearImgBtn" type="button" class="z-10 absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/75 text-[11px] text-white hover:bg-red-600 transition">刪除這張</button>
           </div>
 
           <div id="cropControls" class="hidden p-3 rounded-xl bg-[#0f0f11] border border-workshop-border">
@@ -281,13 +291,21 @@
               <button id="resetCropBtn" type="button" class="text-orange-400 hover:text-orange-300 font-semibold">重設裁切框</button>
             </div>
           </div>
+
+          <div id="imgEditControls" class="hidden grid grid-cols-4 gap-2">
+            <button id="setCoverBtn" type="button" class="py-2 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 text-[11px] font-bold border border-orange-500/35 transition">設為封面</button>
+            <button id="moveImgLeftBtn" type="button" class="py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold border border-workshop-border transition">往前移</button>
+            <button id="moveImgRightBtn" type="button" class="py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-bold border border-workshop-border transition">往後移</button>
+            <button id="deleteImgBtn" type="button" class="py-2 rounded-lg bg-red-500/15 hover:bg-red-600 text-red-300 hover:text-white text-[11px] font-bold border border-red-500/30 transition">刪除這張</button>
+          </div>
         </div>
 
-        <div>
+                <div>
           <label class="block text-xs font-semibold text-zinc-300 mb-1.5">詳細說明／備註</label>
           <textarea id="itemDesc" rows="3" placeholder="填寫車況、改裝明細、保固資訊或適用車種..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0f11] border border-workshop-border focus:border-orange-500 outline-none text-sm text-white resize-none"></textarea>
         </div>
 
+        <p id="saveErrorMsg" class="hidden text-xs leading-relaxed text-red-300 bg-red-950/60 border border-red-500/40 rounded-xl px-3 py-2.5"></p>
         <div class="pt-1 flex items-center gap-2.5">
           <button id="cancelItemBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-workshop-card hover:bg-zinc-700 text-zinc-200 text-sm font-semibold border border-workshop-border transition">取消</button>
           <button id="saveItemBtn" type="submit" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition active:scale-95">儲存項目</button>
@@ -379,7 +397,9 @@
     const LOCAL_PWD_KEY = 'pvh_inventory_admin_pwd_v1';
     const LOCAL_LINE_KEY = 'pvh_inventory_line_url_v1';
     const DEFAULT_LINE_URL = 'https://line.me/R/';
-    const FALLBACK_IMG = 'https://placehold.co/800x600/18181b/f97316?text=P.V.H+%E5%90%8D%E5%8C%A0%E5%B7%A5%E5%9D%8A';
+    const MAX_IMAGES = 8;
+    const MAX_DOC_BYTES = 950000; // Firestore 單筆上限約 1MB，預留安全邊界
+    const FALLBACK_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#18181b"/><text x="400" y="315" font-family="sans-serif" font-size="72" font-weight="800" fill="#f97316" text-anchor="middle">P.V.H</text></svg>');
 
     const STATUS_OPTIONS = {
       bike: ['現車在庫', '預約中', '已售出'],
@@ -450,8 +470,13 @@
     let adminPassword = '1111';
     let officialLineUrl = DEFAULT_LINE_URL;
     let currentImageData = '';
-    let currentObjectUrl = '';
     let cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: false };
+    let editingImages = []; // { src, crop:{x,y,w,h,isUrl}, needsCrop }
+    let selectedImageIndex = -1;
+    let detailImages = [];
+    let detailImageIndex = 0;
+    let detailTriedImages = new Set();
+    let isSavingItem = false;
     let pendingDeleteId = null;
 
     const $ = (id) => document.getElementById(id);
@@ -470,6 +495,61 @@
       return 'NT$ ' + (Number.isNaN(n) ? 0 : n).toLocaleString('zh-TW');
     }
 
+    function safeImageSrc(src) {
+      const v = String(src || '').trim();
+      if (/^data:image\//i.test(v) || /^blob:/i.test(v) || /^https?:\/\//i.test(v)) return v;
+      return '';
+    }
+
+    // 舊資料只有單張 image，新資料是 images 陣列；兩種形狀都讀得懂
+    function itemImages(item) {
+      if (!item) return [];
+      const list = [];
+      if (Array.isArray(item.images)) {
+        item.images.forEach((src) => { const v = safeImageSrc(src); if (v) list.push(v); });
+      }
+      const single = safeImageSrc(item.image);
+      if (single && !list.includes(single)) list.unshift(single);
+      return list.slice(0, MAX_IMAGES);
+    }
+
+    function normalizeItem(item) {
+      const images = itemImages(item);
+      return { ...item, images, image: images[0] || '' };
+    }
+
+    function estimateBytes(obj) {
+      try { return new Blob([JSON.stringify(obj)]).size; } catch (_) { return JSON.stringify(obj).length; }
+    }
+
+    // 把雲端錯誤翻成看得懂的原因，不再只說「儲存失敗」
+    function describeError(err, action = '儲存') {
+      const code = String(err?.code || '');
+      const msg = String(err?.message || err || '');
+      if (code.includes('permission-denied') || /permission|insufficient/i.test(msg)) {
+        return `${action}失敗：雲端權限不足（Firestore 規則不允許這次寫入），資料還沒有存上雲端。請截圖這句話給皮皮，不要清除瀏覽器資料。`;
+      }
+      if (code.includes('unauthenticated') || /unauthenticated/i.test(msg)) {
+        return `${action}失敗：雲端登入已失效，請重新整理頁面後再試一次。`;
+      }
+      if (/exceeds the maximum|too large|invalid-argument/i.test(msg) || code.includes('invalid-argument')) {
+        return `${action}失敗：這一筆資料太大（多半是照片），超過雲端單筆上限。請減少照片張數或改用圖片網址後再存。`;
+      }
+      if (code.includes('unavailable') || /network|offline|failed to fetch/i.test(msg)) {
+        return `${action}失敗：網路或雲端暫時連不上，資料還沒有存上。請確認網路後再按一次儲存，不要關閉這個視窗。`;
+      }
+      if (code.includes('not-found')) {
+        return `${action}失敗：雲端資料庫找不到（可能尚未建立 Firestore），請截圖這句話給皮皮。`;
+      }
+      return `${action}失敗：${code || msg || '未知原因'}。資料還沒有存上，請截圖這句話給皮皮。`;
+    }
+
+    function requireAdmin() {
+      if (isAdmin) return true;
+      showToast('請先登入管理員後台', true);
+      return false;
+    }
+
     function getStatusBadgeClass(status) {
       if (status === '現車在庫' || status === '現貨供應') {
         return 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
@@ -483,43 +563,66 @@
     function setSyncStatus(mode) {
       const badge = $('syncBadge');
       if (!badge) return;
-      badge.innerHTML = mode === 'cloud'
-        ? '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>雲端即時同步</span>'
-        : '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>本機預覽模式</span>';
+      const map = {
+        loading: ['bg-zinc-500', '載入中…'],
+        cloud: ['bg-emerald-400', '雲端同步'],
+        local: ['bg-amber-400', '本機模式'],
+        error: ['bg-red-400', '雲端連線失敗'],
+      };
+      const [dot, label] = map[mode] || map.loading;
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${dot}"></span><span>${label}</span>`;
+      badge.title = mode === 'local'
+        ? '目前資料只存在這台裝置，不會同步到其他裝置'
+        : mode === 'error' ? '雲端讀取失敗，畫面可能不是最新資料' : '';
     }
 
     let toastTimer = null;
     function showToast(msg, isError = false) {
       const el = $('toast');
       el.textContent = msg;
-      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl border text-sm font-semibold text-white shadow-2xl whitespace-nowrap ${
+      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-max max-w-[92vw] px-4 py-2.5 rounded-xl border text-sm font-semibold shadow-2xl text-center leading-relaxed ${
         isError ? 'bg-red-950 border-red-500/50 text-red-200' : 'bg-zinc-900 border-orange-500/40 text-white'
       }`;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), isError ? 7000 : 2600);
     }
 
     function saveLocalItems() {
-      try { localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(items)); } catch (_) {}
+      try {
+        localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(items));
+        return true;
+      } catch (_) {
+        return false; // 多半是本機空間被照片塞滿，呼叫端必須誠實告知
+      }
+    }
+
+    function loadLocalSettings() {
+      try {
+        const savedPwd = localStorage.getItem(LOCAL_PWD_KEY);
+        if (savedPwd) adminPassword = savedPwd;
+        const savedLine = localStorage.getItem(LOCAL_LINE_KEY);
+        if (savedLine) officialLineUrl = savedLine;
+      } catch (_) {}
+    }
+
+    function readLocalItemsCache() {
+      try {
+        const raw = localStorage.getItem(LOCAL_ITEMS_KEY);
+        if (raw === null) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.map(normalizeItem) : null;
+      } catch (_) { return null; }
     }
 
     function loadLocalState() {
-      const savedPwd = localStorage.getItem(LOCAL_PWD_KEY);
-      if (savedPwd) adminPassword = savedPwd;
-      const savedLine = localStorage.getItem(LOCAL_LINE_KEY);
-      if (savedLine) officialLineUrl = savedLine;
-      try {
-        const raw = localStorage.getItem(LOCAL_ITEMS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            items = parsed;
-            return;
-          }
-        }
-      } catch (_) {}
-      items = [...SEED_ITEMS];
+      loadLocalSettings();
+      const cached = readLocalItemsCache();
+      if (cached !== null) {
+        items = cached; // 就算刪到一筆不剩，也尊重空清單，範例資料不復活
+        return;
+      }
+      items = SEED_ITEMS.map(normalizeItem); // 只有第一次、完全沒資料時才放範例
       saveLocalItems();
     }
 
@@ -534,6 +637,8 @@
     }
 
     async function initStorage() {
+      loadLocalSettings();
+      setSyncStatus('loading');
       const firebaseConfig = resolveFirebaseConfig();
       if (firebaseConfig) {
         try {
@@ -547,20 +652,26 @@
           }
           currentUser = auth.currentUser;
           useCloud = true;
-          setSyncStatus('cloud');
 
           const catalogRef = collection(db, 'artifacts', appId, 'public', 'data', 'pvh_catalog');
           onSnapshot(
             catalogRef,
             (snapshot) => {
               const cloudItems = [];
-              snapshot.forEach((docSnap) => cloudItems.push({ id: docSnap.id, ...docSnap.data() }));
+              snapshot.forEach((docSnap) => cloudItems.push(normalizeItem({ id: docSnap.id, ...docSnap.data() })));
               cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-              items = cloudItems.length > 0 ? cloudItems : [...SEED_ITEMS];
+              // 雲端是空的就是空的，不再拿範例假資料冒充（刪光也不會復活）
+              items = cloudItems;
+              setSyncStatus('cloud');
               renderAll();
             },
             (err) => {
               console.warn('庫存監聽失敗：', err);
+              setSyncStatus('error');
+              const cached = readLocalItemsCache();
+              if (cached && items.length === 0) items = cached;
+              renderAll();
+              showToast(describeError(err, '讀取雲端庫存'), true);
             }
           );
 
@@ -569,9 +680,7 @@
             (snap) => {
               if (snap.exists() && snap.data().password) adminPassword = String(snap.data().password);
             },
-            (err) => {
-              console.warn('密碼監聽失敗：', err);
-            }
+            (err) => { console.warn('密碼監聽失敗：', err); }
           );
 
           onSnapshot(
@@ -582,16 +691,16 @@
                 applyLineLinks();
               }
             },
-            (err) => {
-              console.warn('LINE 監聽失敗：', err);
-            }
+            (err) => { console.warn('LINE 監聽失敗：', err); }
           );
           return;
         } catch (err) {
-          console.warn('雲端初始化失敗，改用本機預覽模式：', err);
+          console.warn('雲端初始化失敗，改用本機模式：', err);
+          showToast('雲端連不上，已切換本機模式：資料只存在這台裝置', true);
         }
       }
       useCloud = false;
+      currentUser = null;
       setSyncStatus('local');
       loadLocalState();
       applyLineLinks();
@@ -657,7 +766,11 @@
       }
       empty.classList.add('hidden');
       grid.innerHTML = filtered.map((item) => {
-        const safeImg = item.image ? escapeHtml(item.image) : FALLBACK_IMG;
+        const photos = itemImages(item);
+        const safeImg = photos[0] ? escapeHtml(photos[0]) : FALLBACK_IMG;
+        const photoCountBadge = photos.length > 1
+          ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-black/60 text-white backdrop-blur-md">共 ${photos.length} 張</span>`
+          : '';
         const badgeClass = getStatusBadgeClass(item.status);
         const adminBtns = isAdmin
           ? `<div class="mt-3 pt-3 border-t border-workshop-border grid grid-cols-2 gap-2">
@@ -669,8 +782,9 @@
           <article class="group rounded-2xl bg-workshop-surface border border-workshop-border hover:border-orange-500/50 overflow-hidden flex flex-col transition shadow-lg shadow-black/20">
             <button type="button" data-action="detail" data-id="${escapeHtml(item.id)}" class="text-left w-full flex-1 flex flex-col focus:outline-none">
               <div class="relative aspect-[4/3] w-full bg-zinc-900 overflow-hidden">
-                <img src="${safeImg}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <img src="${safeImg}" alt="${escapeHtml(item.name)}" loading="lazy" data-grid-img="${escapeHtml(item.id)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${badgeClass}">${escapeHtml(item.status)}</span>
+                ${photoCountBadge}
               </div>
               <div class="p-4 flex-1 flex flex-col justify-between gap-2">
                 <div>
@@ -684,6 +798,17 @@
           </article>
         `;
       }).join('');
+
+      grid.querySelectorAll('img[data-grid-img]').forEach((imgEl) => {
+        const owner = items.find((i) => i.id === imgEl.dataset.gridImg);
+        const photos = itemImages(owner);
+        let idx = 0;
+        imgEl.onerror = () => {
+          idx += 1;
+          if (idx < photos.length) imgEl.src = photos[idx];
+          else { imgEl.onerror = null; imgEl.src = FALLBACK_IMG; }
+        };
+      });
 
       grid.querySelectorAll('[data-action]').forEach((el) => {
         el.addEventListener('click', (e) => {
@@ -704,8 +829,46 @@
       renderGrid();
     }
 
+    function renderDetailImage() {
+      const total = detailImages.length;
+      $('detailImg').src = detailImages[detailImageIndex] || FALLBACK_IMG;
+      $('detailImg').onerror = () => {
+        detailTriedImages.add(detailImageIndex);
+        const next = detailImages.findIndex((_, i) => !detailTriedImages.has(i));
+        if (next >= 0) { detailImageIndex = next; renderDetailImage(); }
+        else { $('detailImg').onerror = null; $('detailImg').src = FALLBACK_IMG; }
+      };
+      const multi = total > 1;
+      ['detailPrevBtn', 'detailNextBtn'].forEach((id) => {
+        $(id).classList.toggle('hidden', !multi);
+        $(id).classList.toggle('flex', multi);
+      });
+      const counter = $('detailImgCounter');
+      counter.classList.toggle('hidden', !multi);
+      counter.textContent = multi ? `${detailImageIndex + 1} / ${total}` : '';
+      const thumbs = $('detailThumbs');
+      thumbs.classList.toggle('hidden', !multi);
+      thumbs.classList.toggle('flex', multi);
+      thumbs.innerHTML = multi ? detailImages.map((src, i) => `
+        <button type="button" data-detail-thumb="${i}" aria-label="第 ${i + 1} 張照片" class="shrink-0 w-16 aspect-[4/3] rounded-lg overflow-hidden border-2 ${i === detailImageIndex ? 'border-orange-400' : 'border-transparent opacity-60'} transition">
+          <img src="${escapeHtml(src)}" alt="" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+        </button>`).join('') : '';
+      thumbs.querySelectorAll('[data-detail-thumb]').forEach((btn) => {
+        btn.addEventListener('click', () => { detailImageIndex = Number(btn.dataset.detailThumb); renderDetailImage(); });
+      });
+    }
+
+    function stepDetailImage(delta) {
+      if (detailImages.length < 2) return;
+      detailImageIndex = (detailImageIndex + delta + detailImages.length) % detailImages.length;
+      renderDetailImage();
+    }
+
     function openDetailModal(item) {
-      $('detailImg').src = item.image || FALLBACK_IMG;
+      detailImages = itemImages(item);
+      detailImageIndex = 0;
+      detailTriedImages = new Set();
+      renderDetailImage();
       $('detailBadge').textContent = item.status || '';
       $('detailBadge').className = `absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-lg ${getStatusBadgeClass(item.status)}`;
       $('detailCategoryLabel').textContent = item.category === 'bike' ? '現有成車' : '機車零件／改裝品';
@@ -745,15 +908,17 @@
       box.style.height = `${(cropRect.h * 100).toFixed(2)}%`;
     }
 
-    function revokeCurrentObjectUrl() {
-      if (currentObjectUrl) {
-        try { URL.revokeObjectURL(currentObjectUrl); } catch (_) {}
-        currentObjectUrl = '';
-      }
+    function markSelectedNeedsCrop() {
+      const entry = editingImages[selectedImageIndex];
+      if (entry && (entry.src.startsWith('data:') || entry.src.startsWith('blob:'))) entry.needsCrop = true;
     }
 
     function resetCropState() {
-      cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: cropRect.isUrl };
+      const entry = editingImages[selectedImageIndex];
+      if (!entry) return;
+      entry.crop = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: entry.crop.isUrl };
+      cropRect = entry.crop;
+      markSelectedNeedsCrop();
       applyCropTransform();
     }
 
@@ -797,11 +962,11 @@
       });
     }
 
-    async function renderCropped4by3(src, rect) {
+    async function renderCropped4by3(src, rect, maxW = 880, quality = 0.76) {
       const img = await loadImageElement(src);
       const canvas = document.createElement('canvas');
-      canvas.width = 960;
-      canvas.height = 720;
+      canvas.width = maxW;
+      canvas.height = Math.round(maxW * 3 / 4);
       const ctx = canvas.getContext('2d');
 
       const wrap = $('imgPreviewWrap');
@@ -850,38 +1015,140 @@
         const dh = (sh / rawSh) * canvas.height;
         ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
       }
-      return canvas.toDataURL('image/jpeg', 0.82);
+      return canvas.toDataURL('image/jpeg', quality);
+    }
+
+    // 把 dataURL 照片逐步縮小壓縮，直到塞得進預算；解不開就丟出錯誤，不默默存原圖
+    async function compressDataUrl(src, targetChars) {
+      if (!src.startsWith('data:') || src.length <= targetChars) return src;
+      const img = await loadImageElement(src);
+      const steps = [[880, 0.76], [800, 0.7], [720, 0.64], [640, 0.58], [560, 0.52], [480, 0.48]];
+      let out = src;
+      for (const [w, q] of steps) {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = Math.round(w * 3 / 4);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+        out = canvas.toDataURL('image/jpeg', q);
+        if (out.length <= targetChars) break;
+      }
+      return out;
+    }
+
+    function defaultCrop(isUrl) {
+      return { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: Boolean(isUrl) };
+    }
+
+    function renderEditingThumbs() {
+      const strip = $('imgThumbStrip');
+      const hint = $('imgCountHint');
+      const controls = $('imgEditControls');
+      const n = editingImages.length;
+      strip.classList.toggle('hidden', n === 0);
+      strip.classList.toggle('flex', n > 0);
+      controls.classList.toggle('hidden', n === 0);
+      controls.classList.toggle('grid', n > 0);
+      hint.textContent = n === 0
+        ? '尚未加入照片。點下方小圖可切換編輯，照片會自動壓縮後再儲存。'
+        : `已加入 ${n} / ${MAX_IMAGES} 張，第一張是封面。點小圖切換編輯，可設封面、排序、刪除。`;
+      strip.innerHTML = editingImages.map((entry, i) => `
+        <button type="button" data-edit-thumb="${i}" aria-label="編輯第 ${i + 1} 張照片" class="relative shrink-0 w-20 aspect-[4/3] rounded-lg overflow-hidden border-2 ${i === selectedImageIndex ? 'border-orange-400' : 'border-transparent opacity-70'} transition">
+          <img src="${escapeHtml(entry.src)}" alt="" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+          ${i === 0 ? '<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-500 text-white">封面</span>' : ''}
+          <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-black/60 text-white">${i + 1}</span>
+        </button>`).join('');
+      strip.querySelectorAll('[data-edit-thumb]').forEach((btn) => {
+        btn.addEventListener('click', () => selectEditingImage(Number(btn.dataset.editThumb)));
+      });
+    }
+
+    function selectEditingImage(index) {
+      if (index < 0 || index >= editingImages.length) {
+        selectedImageIndex = -1;
+        currentImageData = '';
+        updateImgPreview('', false);
+        renderEditingThumbs();
+        return;
+      }
+      selectedImageIndex = index;
+      const entry = editingImages[index];
+      currentImageData = entry.src;
+      cropRect = entry.crop;
+      updateImgPreview(entry.src, entry.crop.isUrl);
+      $('imgPreview').onerror = () => {
+        $('imgCountHint').textContent = '這張照片顯示不出來，請刪除這張後重新加入。';
+      };
+      renderEditingThumbs();
+    }
+
+    function addEditingImage(src, needsCrop) {
+      if (editingImages.length >= MAX_IMAGES) return false;
+      const isUrl = !src.startsWith('data:') && !src.startsWith('blob:');
+      editingImages.push({ src, crop: defaultCrop(isUrl), needsCrop: Boolean(needsCrop) });
+      return true;
+    }
+
+    function deleteSelectedImage() {
+      if (selectedImageIndex < 0) return;
+      editingImages.splice(selectedImageIndex, 1);
+      selectEditingImage(Math.min(selectedImageIndex, editingImages.length - 1));
+      showToast('已移除這張照片（按儲存後才會正式生效）');
+    }
+
+    function moveSelectedImage(delta) {
+      const from = selectedImageIndex;
+      const to = from + delta;
+      if (from < 0 || to < 0 || to >= editingImages.length) return;
+      const [entry] = editingImages.splice(from, 1);
+      editingImages.splice(to, 0, entry);
+      selectEditingImage(to);
+    }
+
+    function setSelectedAsCover() {
+      if (selectedImageIndex <= 0) { showToast('這張已經是封面了'); return; }
+      const [entry] = editingImages.splice(selectedImageIndex, 1);
+      editingImages.unshift(entry);
+      selectEditingImage(0);
+      showToast('已設為封面（按儲存後正式生效）');
     }
 
     function openItemModal(item = null) {
-      revokeCurrentObjectUrl();
+      if (!requireAdmin()) return;
       $('editItemId').value = item ? item.id : '';
       $('itemModalTitle').textContent = item ? '編輯項目' : '新增項目';
       const category = item ? item.category : activeTab;
       $('itemCategory').value = category;
       syncCategoryStatusSelect(category, item ? item.status : '');
-      $('itemName').value = item ? item.name : '';
+      $('itemName').value = item ? item.name || '' : '';
       $('itemPrice').value = item ? item.price : '';
-      $('itemSpecs').value = item ? item.specs : '';
-      $('itemDesc').value = item ? item.description : '';
+      $('itemSpecs').value = item ? item.specs || '' : '';
+      $('itemDesc').value = item ? item.description || '' : '';
       $('itemImgFile').value = '';
-      currentImageData = item ? item.image || '' : '';
-      const isUrl = currentImageData && !currentImageData.startsWith('data:');
-      $('itemImgUrl').value = isUrl ? currentImageData : '';
-      cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: Boolean(isUrl) };
-      updateImgPreview(currentImageData, Boolean(isUrl));
+      $('itemImgUrl').value = '';
+      $('saveErrorMsg').classList.add('hidden');
+      editingImages = itemImages(item).map((src) => ({
+        src,
+        crop: defaultCrop(!src.startsWith('data:') && !src.startsWith('blob:')),
+        needsCrop: false,
+      }));
+      selectEditingImage(editingImages.length > 0 ? 0 : -1);
       $('itemModal').classList.remove('hidden');
     }
 
     function closeItemModal() {
-      revokeCurrentObjectUrl();
       $('itemModal').classList.add('hidden');
     }
-    function openDeleteModal(item) { pendingDeleteId = item.id; $('deleteTargetName').textContent = item.name || ''; $('deleteModal').classList.remove('hidden'); }
+    function openDeleteModal(item) { if (!requireAdmin()) return; pendingDeleteId = item.id; $('deleteTargetName').textContent = item.name || ''; $('deleteModal').classList.remove('hidden'); }
     function closeDeleteModal() { pendingDeleteId = null; $('deleteModal').classList.add('hidden'); }
-    function openPwdModal() { $('newPwdInput').value = ''; $('confirmPwdInput').value = ''; $('pwdErrMsg').classList.add('hidden'); $('pwdModal').classList.remove('hidden'); }
+    function openPwdModal() { if (!requireAdmin()) return; $('newPwdInput').value = ''; $('confirmPwdInput').value = ''; $('pwdErrMsg').classList.add('hidden'); $('pwdModal').classList.remove('hidden'); }
     function closePwdModal() { $('pwdModal').classList.add('hidden'); }
-    function openLineModal() { $('lineUrlInput').value = officialLineUrl || DEFAULT_LINE_URL; $('lineErrMsg').classList.add('hidden'); $('lineModal').classList.remove('hidden'); }
+    function openLineModal() { if (!requireAdmin()) return; $('lineUrlInput').value = officialLineUrl || DEFAULT_LINE_URL; $('lineErrMsg').classList.add('hidden'); $('lineModal').classList.remove('hidden'); }
     function closeLineModal() { $('lineModal').classList.add('hidden'); }
 
     function bindEvents() {
@@ -890,6 +1157,22 @@
       $('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value || ''; renderGrid(); });
 
       $('closeDetailBtn').addEventListener('click', closeDetailModal);
+      $('detailPrevBtn').addEventListener('click', () => stepDetailImage(-1));
+      $('detailNextBtn').addEventListener('click', () => stepDetailImage(1));
+      let detailSwipeX = null;
+      const swipeStart = (x) => { detailSwipeX = x; };
+      const swipeEnd = (x) => {
+        if (detailSwipeX === null) return;
+        const dx = x - detailSwipeX;
+        detailSwipeX = null;
+        if (Math.abs(dx) > 40) stepDetailImage(dx < 0 ? 1 : -1);
+      };
+      $('detailImg').addEventListener('pointerdown', (e) => swipeStart(e.clientX));
+      $('detailImg').addEventListener('pointerup', (e) => swipeEnd(e.clientX));
+      $('detailImg').addEventListener('pointercancel', () => { detailSwipeX = null; });
+      $('detailImg').addEventListener('touchstart', (e) => swipeStart(e.changedTouches[0].clientX), { passive: true });
+      $('detailImg').addEventListener('touchend', (e) => swipeEnd(e.changedTouches[0].clientX), { passive: true });
+      $('detailImg').addEventListener('touchcancel', () => { detailSwipeX = null; });
       $('detailModal').addEventListener('click', (e) => { if (e.target === $('detailModal')) closeDetailModal(); });
 
       $('adminEntryBtn').addEventListener('click', () => {
@@ -915,6 +1198,17 @@
 
       $('logoutBtn').addEventListener('click', () => { setAdminState(false); showToast('已登出管理員後台'); });
       $('openAddBtn').addEventListener('click', () => openItemModal(null));
+      $('exportBackupBtn').addEventListener('click', () => {
+        if (!requireAdmin()) return;
+        const backup = { exportedAt: new Date().toISOString(), lineUrl: officialLineUrl, items: items.map(normalizeItem) };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `pvh-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        showToast(`已匯出備份（${items.length} 個項目）`);
+      });
       $('closeItemBtn').addEventListener('click', closeItemModal);
       $('cancelItemBtn').addEventListener('click', closeItemModal);
       $('itemModal').addEventListener('click', (e) => { if (e.target === $('itemModal')) closeItemModal(); });
@@ -935,30 +1229,41 @@
       $('deleteModal').addEventListener('click', (e) => { if (e.target === $('deleteModal')) closeDeleteModal(); });
 
       $('itemImgFile').addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        revokeCurrentObjectUrl();
-        try {
-          const objectUrl = URL.createObjectURL(file);
-          currentObjectUrl = objectUrl;
-          currentImageData = objectUrl;
-          $('itemImgUrl').value = '';
-          cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: false };
-          updateImgPreview(objectUrl, false);
-          showToast('已載入照片，可拖曳裁切框後儲存');
+        const files = Array.from(e.target.files || []);
+        e.target.value = '';
+        if (files.length === 0) return;
+        const room = MAX_IMAGES - editingImages.length;
+        if (room <= 0) { showToast(`最多只能放 ${MAX_IMAGES} 張照片`, true); return; }
+        let added = 0;
+        let failed = 0;
+        const firstNewIndex = editingImages.length;
+        for (const file of files.slice(0, room)) {
           try {
             const dataUrl = await readFileAsDataUrl(file);
-            if (currentObjectUrl === objectUrl && typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
-              currentImageData = dataUrl;
-            }
-          } catch (_) {
-            // 保留 objectUrl 作為備援，儲存時仍會嘗試轉成 4:3 JPEG
+            const img = await loadImageElement(dataUrl); // HEIC 等讀不出的格式在這裡就擋下
+            const maxSide = 1600;
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#09090b';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const shrunk = canvas.toDataURL('image/jpeg', 0.88);
+            if (!shrunk.startsWith('data:image/jpeg') || shrunk.length < 1000) throw new Error('照片轉檔失敗');
+            await loadImageElement(shrunk);
+            if (addEditingImage(shrunk, true)) added += 1;
+          } catch (err) {
+            console.warn('照片讀取失敗：', err);
+            failed += 1;
           }
-        } catch (err) {
-          console.error(err);
-          showToast('照片讀取失敗，請換一張或改用網址', true);
-        } finally {
-          e.target.value = '';
+        }
+        if (added > 0) selectEditingImage(firstNewIndex);
+        if (failed > 0) {
+          showToast(`有 ${failed} 張照片讀不出來（可能是 HEIC 格式），請先轉成 JPG 或截圖後再加入`, true);
+        } else if (added > 0) {
+          showToast(files.length > room ? `已加入 ${added} 張（上限 ${MAX_IMAGES} 張）` : `已加入 ${added} 張照片，可逐張調整裁切`);
         }
       });
 
@@ -1005,150 +1310,238 @@
           if (y + h > 1) { h = 1 - y; w = h; }
           cropRect = { ...cropRect, x, y, w, h };
         }
+        markSelectedNeedsCrop();
         applyCropTransform();
       });
       const endCropDrag = () => { cropDrag = null; };
       $('cropBox').addEventListener('pointerup', endCropDrag);
       $('cropBox').addEventListener('pointercancel', endCropDrag);
 
-      $('itemImgUrl').addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-        if (val) {
-          currentImageData = val;
-          cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: true };
-          updateImgPreview(val, true);
-        } else if (!currentImageData.startsWith('data:')) {
-          currentImageData = '';
-          updateImgPreview('', false);
+      const addImageFromUrlField = async () => {
+        const val = $('itemImgUrl').value.trim();
+        if (!val) return true;
+        if (!/^https?:\/\//i.test(val)) {
+          showToast('圖片網址要以 https:// 開頭', true);
+          return false;
         }
+        try {
+          await Promise.race([
+            new Promise((resolve, reject) => {
+              const probe = new Image();
+              probe.onload = resolve;
+              probe.onerror = reject;
+              probe.src = val;
+            }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
+          ]);
+        } catch (_) {
+          showToast('這個圖片網址載入失敗（連結失效或對方網站不允許外連），請換一張或直接從手機選照片', true);
+          return false;
+        }
+        if (editingImages.some((entry) => entry.src === val)) {
+          $('itemImgUrl').value = '';
+          return true;
+        }
+        if (!addEditingImage(val, false)) {
+          showToast(`最多只能放 ${MAX_IMAGES} 張照片`, true);
+          return false;
+        }
+        $('itemImgUrl').value = '';
+        selectEditingImage(editingImages.length - 1);
+        showToast('已加入網址照片');
+        return true;
+      };
+      $('addImgUrlBtn').addEventListener('click', addImageFromUrlField);
+      $('itemImgUrl').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addImageFromUrlField(); }
       });
 
-      $('clearImgBtn').addEventListener('click', () => {
-        revokeCurrentObjectUrl();
-        currentImageData = '';
-        $('itemImgFile').value = '';
-        $('itemImgUrl').value = '';
-        cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8, isUrl: false };
-        updateImgPreview('', false);
-      });
+      $('clearImgBtn').addEventListener('click', deleteSelectedImage);
+      $('deleteImgBtn').addEventListener('click', deleteSelectedImage);
+      $('setCoverBtn').addEventListener('click', setSelectedAsCover);
+      $('moveImgLeftBtn').addEventListener('click', () => moveSelectedImage(-1));
+      $('moveImgRightBtn').addEventListener('click', () => moveSelectedImage(1));
 
       $('itemForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!requireAdmin() || isSavingItem) return;
         const saveBtn = $('saveItemBtn');
-        const editId = $('editItemId').value;
+        const errBox = $('saveErrorMsg');
+        const showSaveError = (msg) => {
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+          showToast(msg, true);
+        };
+        errBox.classList.add('hidden');
+        if (!await addImageFromUrlField()) return;
+
+        const name = $('itemName').value.trim();
+        const price = Number($('itemPrice').value);
+        if (!name) { showSaveError('請先填名稱／標題再儲存。'); return; }
+        if (!Number.isFinite(price) || price < 0) { showSaveError('價格請填 0 以上的數字。'); return; }
+
+        isSavingItem = true;
         saveBtn.disabled = true;
         saveBtn.textContent = '儲存中...';
-
-        let finalImage = currentImageData || '';
-        if (finalImage && (finalImage.startsWith('data:') || finalImage.startsWith('blob:'))) {
-          try {
-            finalImage = await renderCropped4by3(finalImage, cropRect);
-          } catch (cropErr) {
-            console.warn('裁切轉檔失敗，改用原圖讀檔備援：', cropErr);
-            if (finalImage.startsWith('blob:')) {
-              finalImage = editId ? (items.find((i) => i.id === editId)?.image || '') : '';
-            }
-          }
-        }
-
-        const payload = {
-          id: editId || `item-${Date.now()}`,
-          category: $('itemCategory').value,
-          status: $('itemStatus').value,
-          name: $('itemName').value.trim(),
-          price: Number($('itemPrice').value) || 0,
-          specs: $('itemSpecs').value.trim(),
-          description: $('itemDesc').value.trim(),
-          image: finalImage,
-          aspectRatio: '4/3',
-          createdAt: editId ? items.find((i) => i.id === editId)?.createdAt || Date.now() : Date.now(),
-        };
-
+        const editId = $('editItemId').value;
         try {
+          const count = editingImages.length;
+          // image 欄位會再存一份封面給舊版讀，所以預算是 count+1 份
+          const perImageBudget = count > 0 ? Math.floor((MAX_DOC_BYTES - 30000) / (count + 1)) : MAX_DOC_BYTES;
+          const finalImages = [];
+          for (let i = 0; i < count; i += 1) {
+            const entry = editingImages[i];
+            let src = entry.src;
+            try {
+              if (entry.needsCrop && (src.startsWith('data:') || src.startsWith('blob:'))) {
+                src = await renderCropped4by3(src, entry.crop);
+              }
+              src = await compressDataUrl(src, perImageBudget);
+              if (src.startsWith('data:')) await loadImageElement(src);
+            } catch (imgErr) {
+              console.warn('照片處理失敗：', imgErr);
+              throw new Error(`第 ${i + 1} 張照片讀不出來（可能是 HEIC 格式），請刪除這張或換成 JPG 後再存。資料還沒有存上，其他欄位都還在。`);
+            }
+            finalImages.push(src);
+          }
+
+          const existing = editId ? items.find((i) => i.id === editId) : null;
+          const payload = {
+            id: editId || (window.crypto?.randomUUID ? `item-${window.crypto.randomUUID()}` : `item-${Date.now()}`),
+            category: $('itemCategory').value,
+            status: $('itemStatus').value,
+            name,
+            price,
+            specs: $('itemSpecs').value.trim(),
+            description: $('itemDesc').value.trim(),
+            images: finalImages,
+            image: finalImages[0] || '',
+            aspectRatio: '4/3',
+            createdAt: existing?.createdAt || Date.now(),
+            updatedAt: Date.now(),
+          };
+
+          const size = estimateBytes(payload);
+          if (size > MAX_DOC_BYTES) {
+            showSaveError(`這一筆資料約 ${(size / 1024 / 1024).toFixed(2)} MB，超過雲端單筆上限（約 1 MB），還沒有存上。請減少照片張數，或把照片改用圖片網址。`);
+            return;
+          }
+
           if (useCloud && currentUser) {
-            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_catalog', payload.id), payload);
-          } else {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_catalog', payload.id), payload, { merge: true });
             const idx = items.findIndex((i) => i.id === payload.id);
-            if (idx >= 0) items[idx] = payload;
-            else items.unshift(payload);
-            saveLocalItems();
+            if (idx >= 0) items[idx] = normalizeItem(payload); else items.unshift(normalizeItem(payload));
+          } else {
+            const prevItems = items;
+            const idx = items.findIndex((i) => i.id === payload.id);
+            items = idx >= 0
+              ? items.map((i) => (i.id === payload.id ? normalizeItem(payload) : i))
+              : [normalizeItem(payload), ...items];
+            if (!saveLocalItems()) {
+              items = prevItems;
+              showSaveError('儲存失敗：這台裝置的本機空間已滿（多半是照片太多），資料還沒有存上。請減少照片或刪除舊項目後再試。');
+              return;
+            }
           }
           activeTab = payload.category;
           activeFilter = '全部';
           closeItemModal();
           renderAll();
-          showToast(editId ? '已更新項目資料' : '已新增項目');
+          showToast(useCloud
+            ? (editId ? '已更新並儲存到雲端' : '已新增並儲存到雲端')
+            : '已儲存（本機模式，只存在這台裝置）');
         } catch (err) {
           console.error(err);
-          showToast('儲存失敗，請稍後再試', true);
+          showSaveError(err?.message && !err?.code ? err.message : describeError(err, '儲存'));
         } finally {
-          revokeCurrentObjectUrl();
+          isSavingItem = false;
           saveBtn.disabled = false;
           saveBtn.textContent = '儲存項目';
         }
       });
 
       $('confirmDeleteBtn').addEventListener('click', async () => {
-        if (!pendingDeleteId) return;
+        if (!requireAdmin() || !pendingDeleteId) return;
         const targetId = pendingDeleteId;
+        const btn = $('confirmDeleteBtn');
+        btn.disabled = true;
+        btn.textContent = '刪除中...';
         try {
           if (useCloud && currentUser) {
             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_catalog', targetId));
-          } else {
             items = items.filter((i) => i.id !== targetId);
-            saveLocalItems();
+          } else {
+            const prevItems = items;
+            items = items.filter((i) => i.id !== targetId);
+            if (!saveLocalItems()) {
+              items = prevItems;
+              throw new Error('刪除失敗：本機空間異常，項目還在，請截圖給皮皮。');
+            }
           }
           closeDeleteModal();
           renderAll();
-          showToast('已刪除項目');
+          showToast(useCloud ? '已從雲端刪除項目' : '已刪除項目（本機模式）');
         } catch (err) {
           console.error(err);
-          showToast('刪除失敗，請稍後再試', true);
+          showToast(err?.message && !err?.code ? err.message : describeError(err, '刪除'), true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '確定刪除';
         }
       });
 
       $('pwdForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!requireAdmin()) return;
         const newPwd = $('newPwdInput').value.trim();
         const confirmPwd = $('confirmPwdInput').value.trim();
         const err = $('pwdErrMsg');
         if (newPwd.length < 4) { err.textContent = '密碼長度至少需要 4 個字元'; err.classList.remove('hidden'); return; }
         if (newPwd !== confirmPwd) { err.textContent = '兩次輸入的密碼不一致'; err.classList.remove('hidden'); return; }
         err.classList.add('hidden');
+        const btn = $('savePwdBtn');
+        btn.disabled = true;
         try {
           if (useCloud && currentUser) {
             await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'admin'), { password: newPwd, updatedAt: Date.now() });
-          } else {
-            localStorage.setItem(LOCAL_PWD_KEY, newPwd);
           }
+          try { localStorage.setItem(LOCAL_PWD_KEY, newPwd); } catch (_) {}
           adminPassword = newPwd;
           closePwdModal();
-          showToast('管理員密碼已更新');
+          showToast(useCloud ? '管理員密碼已更新到雲端' : '管理員密碼已更新（本機模式）');
         } catch (err2) {
           console.error(err2);
-          showToast('更新失敗', true);
+          err.textContent = describeError(err2, '更新密碼');
+          err.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
         }
       });
 
       $('lineForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!requireAdmin()) return;
         const rawUrl = $('lineUrlInput').value.trim();
         const err = $('lineErrMsg');
         if (!/^https?:\/\//i.test(rawUrl)) { err.textContent = '請輸入以 https:// 開頭的有效 LINE 網址'; err.classList.remove('hidden'); return; }
         err.classList.add('hidden');
+        const btn = $('saveLineBtn');
+        btn.disabled = true;
         try {
           if (useCloud && currentUser) {
             await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'pvh_settings', 'line'), { url: rawUrl, updatedAt: Date.now() });
-          } else {
-            localStorage.setItem(LOCAL_LINE_KEY, rawUrl);
           }
+          try { localStorage.setItem(LOCAL_LINE_KEY, rawUrl); } catch (_) {}
           officialLineUrl = rawUrl;
           applyLineLinks();
           closeLineModal();
-          showToast('官方 LINE 連結已更新');
+          showToast(useCloud ? '官方 LINE 連結已更新到雲端' : '官方 LINE 連結已更新（本機模式）');
         } catch (err2) {
           console.error(err2);
-          showToast('更新失敗', true);
+          err.textContent = describeError(err2, '更新 LINE 連結');
+          err.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
         }
       });
     }
